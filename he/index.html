@@ -3,15 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>גילי – בוט וואטסאפ שקובע תורים ומחזיר לקוחות</title>
-  <meta name="description" content="גילי עונה בוואטסאפ 24/7, קובעת תורים ומחזירה לקוחות קיימות — כדי שלא תאבדו כסף על הודעות שפוספסו ומעקב שנשכח." />
+  <title>גילי – בוט ווטסאפ שקובע תורים ומחזיר לקוחות</title>
+  <meta name="description" content="גילי עונה בווטסאפ 24/7, קובעת תורים ומחזירה לקוחות קיימות — כדי שלא תאבדו כסף על הודעות שפוספסו ומעקב שנשכח." />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="גילי – בוט וואטסאפ שקובע תורים ומחזיר לקוחות" />
-  <meta property="og:description" content="עוזרת וואטסאפ לסלונים, סטודיואים וקליניקות בישראל. קביעת תורים 24/7 והחזרת לקוחות באופן אוטומטי." />
+  <meta property="og:title" content="גילי – בוט ווטסאפ שקובע תורים ומחזיר לקוחות" />
+  <meta property="og:description" content="עוזרת ווטסאפ לסלונים, סטודיואים וקליניקות בישראל. קביעת תורים 24/7 והחזרת לקוחות באופן אוטומטי." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://gili.live/he/" />
   <meta property="og:locale" content="he_IL" />
+  <meta property="og:image" content="https://gili.live/assets/hero-salon.jpg" />
+  <meta property="og:image:alt" content="Gili" />
   <link rel="canonical" href="https://gili.live/he/" />
   <link rel="alternate" hreflang="de" href="https://gili.live/" />
   <link rel="alternate" hreflang="fr" href="https://gili.live/fr/" />
@@ -21,10 +23,11 @@
   <link rel="alternate" hreflang="he" href="https://gili.live/he/" />
   <link rel="stylesheet" href="/privacy.css" />
 
-  <!-- Google Fonts: Heebo for Hebrew UI and headlines; DM Serif Display for the Gili. wordmark -->
+  <!-- Google Fonts: Frank Ruhl Libre for Hebrew display, Assistant for UI/body,
+       Rubik for WhatsApp mockups; DM Serif Display for the Gili. wordmark -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Heebo:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&amp;family=DM+Serif+Display&amp;family=Frank+Ruhl+Libre:wght@400;500;700&amp;family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet" />
 
   <!-- Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -45,8 +48,8 @@
             line:     '#EFE7E1',
           },
           fontFamily: {
-            serif: ['Heebo', 'system-ui', 'sans-serif'],
-            sans:  ['Heebo', 'system-ui', 'sans-serif'],
+            serif: ['"Frank Ruhl Libre"', 'Georgia', 'serif'],
+            sans:  ['Assistant', 'system-ui', 'sans-serif'],
           },
         }
       }
@@ -59,9 +62,10 @@
     html { scroll-behavior: smooth; overflow-x: hidden; }
     body {
       background-color: #FDFAF7; color: #2A2825;
-      font-family: 'Heebo', system-ui, sans-serif;
+      font-family: 'Assistant', system-ui, sans-serif;
       -webkit-font-smoothing: antialiased; overflow-x: hidden;
       max-width: 100%;
+      padding-bottom: 84px;
     }
     * { box-sizing: border-box; }
     img, svg { max-width: 100%; }
@@ -107,7 +111,16 @@
     }
     @media (min-width: 768px) { .hero-band-content { padding-left: 32px; padding-right: 32px; } }
     .hero-band-inner { width: 100%; max-width: 86vw; margin-left: auto; margin-right: auto; }
-    @media (min-width: 768px) { .hero-band-inner { max-width: min(760px, 58vw); } }
+    @media (min-width: 768px) { .hero-band-inner { max-width: min(620px, 48vw); } }
+    .hero-follow-mobile, .hero-follow-sr { display: none; }
+    @media (max-width: 767px) {
+      .hero-line-follow.hero-follow-desktop { display: none; }
+      .hero-follow-mobile { display: block; }
+      .hero-follow-sr {
+        position: absolute; width: 1px; height: 1px; overflow: hidden;
+        clip: rect(0 0 0 0); white-space: nowrap;
+      }
+    }
     @media (max-width: 767px) {
       /* Keep the copy on the physical left so it never sits on the woman
          in the right third of the photo. Hebrew still reads RTL inside. */
@@ -119,7 +132,7 @@
         padding: 12px 46% 12px 16px;
       }
       .hero-band-inner { width: 100%; max-width: none; margin: 0; }
-      .hero-line { font-size: 22px; line-height: 1.28; }
+      .hero-line { font-size: 24px; line-height: 1.32; }
       .hero-label { white-space: normal; max-width: 100%; }
     }
     .hero-label {
@@ -134,13 +147,26 @@
     }
     @media (min-width: 768px) { .hero-label { font-size: 13px; padding: 6px 16px; margin-bottom: 20px; } }
 
+    h1, h2, h3, .hero-line, .font-serif, .price-amount, .scenario-value, .privacy-dialog h2 {
+      font-family: 'Frank Ruhl Libre', Georgia, serif;
+    }
+    h1, h2, h3, .font-serif { font-weight: 500; }
+    .wa-screen h3 { font-family: inherit; font-weight: 500; }
+
     .hero-line {
-      font-family: 'Heebo', system-ui, sans-serif;
-      font-weight: 700;
-      font-size: clamp(23px, 4.6vw, 48px);
-      line-height: 1.22;
+      font-family: 'Frank Ruhl Libre', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(26px, 4.8vw, 52px);
+      line-height: 1.28;
       letter-spacing: 0;
       color: #2A2825;
+    }
+    .hero-line-follow {
+      display: block;
+      margin-top: 0.28em;
+    }
+    @media (max-width: 767px) {
+      .hero-line { font-size: 28px; line-height: 1.34; }
     }
 
     .wa-green { color: #25D366; }
@@ -150,7 +176,7 @@
       background: #EFE7DE;
       display: flex; flex-direction: column;
       box-shadow: 0 10px 36px rgba(42,40,37,0.11), 0 2px 8px rgba(42,40,37,0.05);
-      font-family: 'Heebo', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
     .wa-header {
       background: #F6F6F6; padding: 9px 13px;
@@ -294,7 +320,7 @@
     .people-row svg { width: 12px; height: 12px; }
     .person-on  { color: #8FCFB8; }
     .person-off { color: #C3D6CD; opacity: 0.55; }
-    .scenario-value { font-family: 'Heebo', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.1; color: #2E7D64; }
+    .scenario-value { font-family: 'Frank Ruhl Libre', Georgia, serif; font-weight: 700; font-size: 24px; line-height: 1.1; color: #2E7D64; }
     .scenario-unit { font-size: 12px; color: #8A8580; margin-top: 5px; }
 
     .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
@@ -374,14 +400,47 @@
     }
 
     .price-amount {
-      font-family: 'Heebo', sans-serif; font-weight: 700;
-      font-size: 2rem; line-height: 1.1; color: #2A2825;
+      font-family: 'Frank Ruhl Libre', Georgia, serif; font-weight: 700;
+      font-size: 2.15rem; line-height: 1.1; color: #2A2825;
+    }
+
+    .brand-mark {
+      display: inline-block;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: 'DM Serif Display', Georgia, serif;
+    }
+
+    .wa-icon {
+      width: 1.15em; height: 1.15em;
+      flex: 0 0 auto; color: #25D366;
+      display: inline-block; vertical-align: -0.18em;
+    }
+    .wa-mention {
+      display: inline-flex; align-items: center; gap: 0.28em;
+      white-space: nowrap;
+    }
+    .cta-row {
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .cta-row { flex-direction: row; justify-content: center; flex-wrap: wrap; }
+    }
+    .wa-float {
+      position: fixed; left: 16px; bottom: 16px; z-index: 40;
+      width: 52px; height: 52px; border-radius: 16px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #25D366; color: #fff;
+      box-shadow: 0 8px 22px rgba(42,40,37,0.16);
+    }
+    .wa-float .wa-icon { width: 26px; height: 26px; color: #fff; }
+    @media (max-width: 767px) {
+      .wa-float { bottom: 18px; }
     }
 
     .privacy-close { float: left; }
-    .privacy-dialog h2,
     .privacy-btn,
-    .pilot-input { font-family: 'Heebo', system-ui, sans-serif; }
+    .pilot-input { font-family: 'Assistant', system-ui, sans-serif; }
     .cookie-banner-card { padding: 12px 18px 12px 14px; }
 
     .icon-flip { transform: scaleX(-1); }
@@ -396,8 +455,8 @@
   <div class="max-w-6xl mx-auto px-5 md:px-8">
     <div class="flex items-center justify-between h-16">
 
-      <a href="#" class="text-2xl tracking-tight text-ink" style="font-family:'DM Serif Display',Georgia,serif" aria-label="גילי – דף הבית">
-        Gili<span style="color:#E8A0A8">.</span>
+      <a href="#" class="text-2xl tracking-tight text-ink" aria-label="גילי – דף הבית">
+        <span class="brand-mark" dir="ltr">Gili<span style="color:#E8A0A8">.</span></span>
       </a>
 
       <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted" aria-label="ניווט ראשי">
@@ -420,12 +479,14 @@
       </nav>
 
       <!-- EDITABLE: primary CTA uses DEMO_URL -->
-      <a href="#" id="nav-cta" class="demo-cta hidden md:inline-flex items-center gap-2 bg-rose text-ink text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-roseDeep transition-colors">
-        נסו את הבוט בלייב
+      <a href="#" id="nav-cta" class="demo-cta whatsapp-cta hidden md:inline-flex items-center gap-2 bg-rose text-ink text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-roseDeep transition-colors">
+        <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+        נסו את הבוט בלייב בווטסאפ
       </a>
 
       <div class="flex md:hidden items-center gap-3">
-        <a href="#" id="nav-cta-mobile" class="demo-cta inline-flex items-center gap-1.5 bg-rose text-ink text-xs font-semibold px-3 py-2 rounded-xl hover:bg-roseDeep transition-colors">
+        <a href="#" id="nav-cta-mobile" class="demo-cta whatsapp-cta inline-flex items-center gap-1.5 bg-rose text-ink text-xs font-semibold px-3 py-2 rounded-xl hover:bg-roseDeep transition-colors">
+          <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
           נסו בלייב
         </a>
         <button id="menu-toggle" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="mobile-menu" class="p-1 text-ink">
@@ -467,10 +528,16 @@
       <div class="hero-band-inner">
         <p class="hero-label">לסלונים וקליניקות</p>
         <h1 class="hero-line">
-          עבדת קשה כדי להביא לקוחות חדשות
+          השקעת כדי להביא לקוחות.
+          <span class="hero-line-follow hero-follow-desktop">גילי עונה להן בווטסאפ וגם מזמינה אותן לקבוע שוב.</span>
+          <span class="hero-follow-sr">גילי עונה להן בווטסאפ וגם מזמינה אותן לקבוע שוב.</span>
         </h1>
       </div>
     </div>
+  </div>
+
+  <div class="hero-follow-mobile max-w-3xl mx-auto px-5 md:px-8 pt-8 text-center">
+    <p class="hero-line" aria-hidden="true">גילי עונה להן בווטסאפ וגם מזמינה אותן לקבוע שוב.</p>
   </div>
 
   <div class="max-w-3xl mx-auto px-5 md:px-8 py-12 md:py-16 text-center">
@@ -540,24 +607,21 @@
       </div>
     </div>
 
-    <p class="hero-line mt-12 md:mt-16 reveal">
-      גילי דואגת שהן יחזרו ויקבעו שוב
-    </p>
-
-    <div class="reveal" style="transition-delay:0.1s">
-      <p class="text-base md:text-lg text-ink/70 leading-relaxed mt-6 mb-9 max-w-xl mx-auto">
-        <strong class="block text-ink font-semibold mb-3">עוזרת וואטסאפ פשוטה וחדה לעסק שלך.</strong>
-        גילי עונה 24/7, קובעת, מזיזה ומבטלת תורים, ומחזירה לקוחות קיימות בוואטסאפ.
-        בלי לפספס הודעות, ובלי לשכוח מעקב.
+    <div class="reveal mt-12 md:mt-16" style="transition-delay:0.1s">
+      <p class="text-base md:text-lg text-ink/70 leading-relaxed mb-9 max-w-xl mx-auto">
+        <strong class="block text-ink font-semibold mb-3">מענה בכל שעה, בלי לרדוף אחרי הודעות.</strong>
+        תורים נרשמים ביומן, ולקוחות קיימות מקבלות תזכורת לחזור.
+        בלי לפספס פנייה, ובלי לשכוח מעקב.
       </p>
 
-      <div class="flex flex-col sm:flex-row gap-4 sm:justify-center mb-8">
-        <a href="#" class="demo-cta inline-flex items-center justify-center gap-2 bg-rose text-ink font-semibold px-7 py-3.5 rounded-xl hover:bg-roseDeep transition-colors text-sm">
-          נסו את הבוט בלייב — סטודיו מיה
+      <div class="cta-row mb-8">
+        <a href="#" class="demo-cta whatsapp-cta inline-flex items-center justify-center gap-2 bg-rose text-ink font-semibold px-7 py-3.5 rounded-xl hover:bg-roseDeep transition-colors text-sm">
+          <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+          נסו את הבוט בלייב בווטסאפ
         </a>
-        <a href="#kundenbindung" class="inline-flex items-center justify-center gap-2 text-ink font-semibold bg-canvas border border-line px-7 py-3.5 rounded-xl hover:bg-roseSoft transition-colors text-sm">
-          איך זה עובד
-          <i data-lucide="arrow-down" class="w-4 h-4"></i>
+        <a href="#" class="contact-cta whatsapp-cta inline-flex items-center justify-center gap-2 text-ink font-semibold bg-canvas border border-line px-7 py-3.5 rounded-xl hover:bg-roseSoft transition-colors text-sm">
+          <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+          כתבו לנו בווטסאפ ונתאים לעסק שלך
         </a>
       </div>
 
@@ -574,7 +638,7 @@
   <div class="max-w-6xl mx-auto px-5 md:px-8">
 
     <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl leading-tight text-ink mb-4 max-w-4xl reveal font-bold">
-      ככה הלקוחה רואה את העסק שלך בוואטסאפ
+      ככה הלקוחה רואה את העסק שלך <span class="wa-mention"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg><span class="wa-green">בווטסאפ</span></span>
     </h2>
     <p class="font-medium text-ink mb-14 max-w-4xl reveal" style="transition-delay:0.1s">הכול בשם הסטודיו, בלי אפליקציה להורדה.</p>
 
@@ -677,7 +741,7 @@
       עולים לאוויר במהירות
     </h2>
     <p class="text-muted text-base md:text-lg leading-relaxed mb-12 max-w-3xl reveal">
-      בלי שיחות מכירה ארוכות ובלי כאב ראש טכני. את שולחת כמה פרטים על העסק, ואנחנו מחברים את גילי ליומן ולוואטסאפ.
+      בלי שיחות מכירה ארוכות ובלי כאב ראש טכני. את שולחת כמה פרטים על העסק, ואנחנו מחברים את גילי ליומן ולווטסאפ.
     </p>
 
     <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
@@ -689,7 +753,7 @@
             <p class="text-sm font-semibold text-muted mb-2">שלב 1</p>
             <h3 class="font-semibold text-ink text-base md:text-lg mb-2">שולחים פרטים, בלי שיחת מכירה</h3>
             <p class="text-muted text-sm md:text-base leading-relaxed">
-              שירותים, מחירים, שעות פעילות ומתי להזמין לקוחה לחזור. עונים מתי שנוח, בוואטסאפ או במייל.
+              שירותים, מחירים, שעות פעילות ומתי להזמין לקוחה לחזור. עונים מתי שנוח, בווטסאפ או במייל.
             </p>
           </div>
         </div>
@@ -698,7 +762,7 @@
           <div class="flex-shrink-0 mt-1"><i data-lucide="calendar-check" class="w-5 h-5 text-mintDeep"></i></div>
           <div>
             <p class="text-sm font-semibold text-muted mb-2">שלב 2</p>
-            <h3 class="font-semibold text-ink text-base md:text-lg mb-2">גילי עונה וקובעת בוואטסאפ</h3>
+            <h3 class="font-semibold text-ink text-base md:text-lg mb-2">גילי עונה וקובעת <span class="wa-mention"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg><span class="wa-green">בווטסאפ</span></span></h3>
             <p class="text-muted text-sm md:text-base leading-relaxed">
               מרגע זה גילי עונה בשם העסק בכל שעה, ורושמת תורים מאושרים ישר ביומן.
             </p>
@@ -733,7 +797,7 @@
               <strong>יעל כהן</strong>
               <span>עיצוב גבות</span>
             </div>
-            <span class="owner-pill">נקבע בוואטסאפ</span>
+            <span class="owner-pill">נקבע בווטסאפ</span>
           </div>
           <div class="owner-slot">
             <div class="owner-time">17:00</div>
@@ -865,10 +929,14 @@
 
     </div>
 
-    <div class="mt-10 reveal" style="transition-delay:0.2s">
-      <a href="#" class="demo-cta inline-flex items-center gap-2 bg-rose text-ink font-semibold px-7 py-3.5 rounded-xl hover:bg-roseDeep transition-colors text-sm">
-        נסו את הבוט בלייב — סטודיו מיה
-        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+    <div class="mt-10 reveal cta-row" style="transition-delay:0.2s; justify-content:flex-start;">
+      <a href="#" class="demo-cta whatsapp-cta inline-flex items-center justify-center gap-2 bg-rose text-ink font-semibold px-7 py-3.5 rounded-xl hover:bg-roseDeep transition-colors text-sm">
+        <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+        נסו את הבוט בלייב בווטסאפ
+      </a>
+      <a href="#" class="contact-cta whatsapp-cta inline-flex items-center justify-center gap-2 text-ink font-semibold bg-canvas border border-line px-7 py-3.5 rounded-xl hover:bg-roseSoft transition-colors text-sm">
+        <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+        כתבו לנו בווטסאפ ונתאים לעסק שלך
       </a>
     </div>
 
@@ -921,14 +989,15 @@
         <h3 class="font-serif text-2xl md:text-3xl leading-tight text-ink mb-3 font-bold">בוט קביעת תורים בווטסאפ</h3>
         <p class="text-muted text-sm md:text-base leading-relaxed mb-7">מענה וקביעת תורים בכל שעה, ישר ליומן.</p>
         <ul class="space-y-3 mb-8">
-          <li class="flex gap-3 text-ink text-sm md:text-base leading-relaxed"><i data-lucide="check" class="w-5 h-5 text-mintDeep flex-shrink-0 mt-0.5"></i><span>מענה 24/7 בוואטסאפ</span></li>
+          <li class="flex gap-3 text-ink text-sm md:text-base leading-relaxed"><i data-lucide="check" class="w-5 h-5 text-mintDeep flex-shrink-0 mt-0.5"></i><span>מענה 24/7 <span class="wa-mention"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg><span class="wa-green">בווטסאפ</span></span></span></li>
           <li class="flex gap-3 text-ink text-sm md:text-base leading-relaxed"><i data-lucide="check" class="w-5 h-5 text-mintDeep flex-shrink-0 mt-0.5"></i><span>קביעה, הזזה וביטול תורים באופן אוטומטי</span></li>
           <li class="flex gap-3 text-ink text-sm md:text-base leading-relaxed"><i data-lucide="check" class="w-5 h-5 text-mintDeep flex-shrink-0 mt-0.5"></i><span>סנכרון מלא ליומן</span></li>
           <li class="flex gap-3 text-ink text-sm md:text-base leading-relaxed"><i data-lucide="check" class="w-5 h-5 text-mintDeep flex-shrink-0 mt-0.5"></i><span>בלי אפליקציות להורדה ללקוחות</span></li>
         </ul>
         <div class="mt-auto pt-6 border-t border-line">
-          <a href="#" class="demo-cta flex w-full items-center justify-center gap-2 bg-white border border-ink/15 text-ink font-semibold px-6 py-3.5 rounded-xl hover:border-ink/40 transition-colors text-sm">
-            נסו את הבוט בלייב
+          <a href="#" class="demo-cta whatsapp-cta flex w-full items-center justify-center gap-2 bg-white border border-ink/15 text-ink font-semibold px-6 py-3.5 rounded-xl hover:border-ink/40 transition-colors text-sm">
+            <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+            נסו את הבוט בלייב בווטסאפ
           </a>
         </div>
       </div>
@@ -948,12 +1017,24 @@
           <li class="flex gap-3 text-ink text-sm md:text-base leading-relaxed"><i data-lucide="check" class="w-5 h-5 text-mintDeep flex-shrink-0 mt-0.5"></i><span>צ׳ק־אין חודשי לבעלת העסק</span></li>
         </ul>
         <div class="mt-auto pt-6 border-t border-line">
-          <a href="#" class="demo-cta flex w-full items-center justify-center gap-2 bg-rose text-ink font-semibold px-6 py-3.5 rounded-xl hover:bg-roseDeep transition-colors text-sm">
-            נסו את הבוט בלייב — סטודיו מיה
+          <a href="#" class="demo-cta whatsapp-cta flex w-full items-center justify-center gap-2 bg-rose text-ink font-semibold px-6 py-3.5 rounded-xl hover:bg-roseDeep transition-colors text-sm">
+            <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+            נסו את הבוט בלייב בווטסאפ
           </a>
         </div>
       </div>
 
+    </div>
+
+    <div class="cta-row mt-10 reveal">
+      <a href="#" class="demo-cta whatsapp-cta inline-flex items-center justify-center gap-2 bg-rose text-ink font-semibold px-7 py-3.5 rounded-xl hover:bg-roseDeep transition-colors text-sm">
+        <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+        נסו את הבוט בלייב בווטסאפ
+      </a>
+      <a href="#" class="contact-cta whatsapp-cta inline-flex items-center justify-center gap-2 text-ink font-semibold bg-canvas border border-line px-7 py-3.5 rounded-xl hover:bg-roseSoft transition-colors text-sm">
+        <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+        כתבו לנו בווטסאפ ונתאים לעסק שלך
+      </a>
     </div>
   </div>
 </section>
@@ -996,7 +1077,7 @@
           <i data-lucide="plus" class="faq-icon w-5 h-5 text-mintDeep flex-shrink-0"></i>
         </button>
         <div class="faq-answer">
-          <p class="text-muted text-sm leading-relaxed pb-6">לא. הכול קורה בוואטסאפ, במקום שבו הלקוחות כבר כותבות לעסק.</p>
+          <p class="text-muted text-sm leading-relaxed pb-6">לא. הכול קורה בווטסאפ, במקום שבו הלקוחות כבר כותבות לעסק.</p>
         </div>
       </div>
 
@@ -1046,7 +1127,7 @@
           <i data-lucide="plus" class="faq-icon w-5 h-5 text-mintDeep flex-shrink-0"></i>
         </button>
         <div class="faq-answer">
-          <p class="text-muted text-sm leading-relaxed pb-6">גילי עונה בוואטסאפ, בשם העסק. אפשר לנסות קודם את דמו סטודיו מיה ולראות איך זה מרגיש ללקוחה.</p>
+          <p class="text-muted text-sm leading-relaxed pb-6">גילי עונה בווטסאפ, בשם העסק. אפשר לנסות קודם את דמו סטודיו מיה ולראות איך זה מרגיש ללקוחה.</p>
         </div>
       </div>
 
@@ -1073,10 +1154,16 @@
     <p class="text-muted text-base md:text-lg leading-relaxed mb-10">
       נסי את הדמו החי של סטודיו מיה. שלושים שניות, בלי שיחת מכירה.
     </p>
-    <a href="#" class="demo-cta inline-flex items-center gap-2 bg-rose text-ink font-semibold px-8 py-4 rounded-xl hover:bg-roseDeep transition-colors text-base mb-5">
-      נסו את הבוט בלייב — סטודיו מיה
-      <i data-lucide="arrow-left" class="w-5 h-5"></i>
-    </a>
+    <div class="cta-row mb-5">
+      <a href="#" class="demo-cta whatsapp-cta inline-flex items-center justify-center gap-2 bg-rose text-ink font-semibold px-8 py-4 rounded-xl hover:bg-roseDeep transition-colors text-base">
+        <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+        נסו את הבוט בלייב בווטסאפ
+      </a>
+      <a href="#" class="contact-cta whatsapp-cta inline-flex items-center justify-center gap-2 text-ink font-semibold bg-canvas border border-line px-8 py-4 rounded-xl hover:bg-roseSoft transition-colors text-base">
+        <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+        כתבו לנו בווטסאפ ונתאים לעסק שלך
+      </a>
+    </div>
     <p class="text-sm text-muted">בלי כרטיס אשראי · בלי התחייבות</p>
   </div>
 </section>
@@ -1086,8 +1173,8 @@
   <div class="max-w-6xl mx-auto px-5 md:px-8">
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
       <div>
-        <a href="#" class="text-2xl tracking-tight text-ink block mb-3" style="font-family:'DM Serif Display',Georgia,serif" aria-label="גילי">
-          Gili<span style="color:#E8A0A8">.</span>
+        <a href="#" class="text-2xl tracking-tight text-ink block mb-3" aria-label="גילי">
+          <span class="brand-mark" dir="ltr">Gili<span style="color:#E8A0A8">.</span></span>
         </a>
         <!-- EDITABLE: Contact email -->
         <a href="mailto:hallo@gili.live" class="text-muted text-sm hover:text-ink transition-colors">hallo@gili.live</a>
@@ -1101,6 +1188,10 @@
     <p class="mt-10 text-sm text-muted">© <span id="current-year"></span> גילי. כל הזכויות שמורות.</p>
   </div>
 </footer>
+
+<a href="#" class="contact-cta whatsapp-cta wa-float" aria-label="כתבו לנו בווטסאפ ונתאים לעסק שלך">
+  <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+</a>
 
 
 <div id="pilot-popup" class="privacy-overlay privacy-hidden" data-modal-lock="true" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pilot-title">
@@ -1178,8 +1269,18 @@
   // Israeli WhatsApp number is connected.
   const DEMO_URL = "https://maibarzilay.app.n8n.cloud/webhook/gili-il-demo-chat/chat";
 
+  // ─── EDITABLE: contact WhatsApp URL ───
+  // Until the Israeli +972 number is connected, this defaults to the same
+  // live demo placeholder. Swap this single line to https://wa.me/972...
+  const CONTACT_WHATSAPP_URL = DEMO_URL;
+
   document.querySelectorAll('.demo-cta, #nav-cta, #nav-cta-mobile').forEach(el => {
     el.href = DEMO_URL;
+    el.target = "_blank";
+    el.rel = "noopener noreferrer";
+  });
+  document.querySelectorAll('.contact-cta').forEach(el => {
+    el.href = CONTACT_WHATSAPP_URL;
     el.target = "_blank";
     el.rel = "noopener noreferrer";
   });
