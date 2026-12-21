@@ -23,11 +23,11 @@
   <link rel="alternate" hreflang="he" href="https://gili.live/he/" />
   <link rel="stylesheet" href="/privacy.css" />
 
-  <!-- Google Fonts: Frank Ruhl Libre for Hebrew display, Assistant for UI/body,
-       Rubik for WhatsApp mockups; DM Serif Display for the Gili. wordmark -->
+  <!-- Google Fonts: Assistant for Hebrew headings and UI, Rubik for WhatsApp
+       mockups; DM Serif Display for the Gili. wordmark -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&amp;family=DM+Serif+Display&amp;family=Frank+Ruhl+Libre:wght@400;500;700&amp;family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&amp;family=DM+Serif+Display&amp;family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet" />
 
   <!-- Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -48,7 +48,7 @@
             line:     '#EFE7E1',
           },
           fontFamily: {
-            serif: ['"Frank Ruhl Libre"', 'Georgia', 'serif'],
+            serif: ['Assistant', 'system-ui', 'sans-serif'],
             sans:  ['Assistant', 'system-ui', 'sans-serif'],
           },
         }
@@ -111,16 +111,7 @@
     }
     @media (min-width: 768px) { .hero-band-content { padding-left: 32px; padding-right: 32px; } }
     .hero-band-inner { width: 100%; max-width: 86vw; margin-left: auto; margin-right: auto; }
-    @media (min-width: 768px) { .hero-band-inner { max-width: min(620px, 48vw); } }
-    .hero-follow-mobile, .hero-follow-sr { display: none; }
-    @media (max-width: 767px) {
-      .hero-line-follow.hero-follow-desktop { display: none; }
-      .hero-follow-mobile { display: block; }
-      .hero-follow-sr {
-        position: absolute; width: 1px; height: 1px; overflow: hidden;
-        clip: rect(0 0 0 0); white-space: nowrap;
-      }
-    }
+    @media (min-width: 768px) { .hero-band-inner { max-width: min(680px, 52vw); } }
     @media (max-width: 767px) {
       /* Keep the copy on the physical left so it never sits on the woman
          in the right third of the photo. Hebrew still reads RTL inside. */
@@ -132,8 +123,16 @@
         padding: 12px 46% 12px 16px;
       }
       .hero-band-inner { width: 100%; max-width: none; margin: 0; }
-      .hero-line { font-size: 24px; line-height: 1.32; }
+      .hero-line { font-size: 26px; line-height: 1.24; }
       .hero-label { white-space: normal; max-width: 100%; }
+      .hero-band-inner {
+        background: radial-gradient(ellipse 92% 88% at 70% 48%,
+          rgba(253,250,247,0.92) 0%,
+          rgba(253,250,247,0.72) 58%,
+          rgba(253,250,247,0) 100%);
+        padding: 10px 8px 12px;
+        border-radius: 16px;
+      }
     }
     .hero-label {
       display: inline-block;
@@ -148,25 +147,32 @@
     @media (min-width: 768px) { .hero-label { font-size: 13px; padding: 6px 16px; margin-bottom: 20px; } }
 
     h1, h2, h3, .hero-line, .font-serif, .price-amount, .scenario-value, .privacy-dialog h2 {
-      font-family: 'Frank Ruhl Libre', Georgia, serif;
+      font-family: 'Assistant', system-ui, sans-serif;
     }
-    h1, h2, h3, .font-serif { font-weight: 500; }
-    .wa-screen h3 { font-family: inherit; font-weight: 500; }
+    h2, h3, .font-serif, h2.font-bold, h3.font-bold, .font-serif.font-bold {
+      font-weight: 800; letter-spacing: -0.02em; line-height: 1.24;
+    }
+    .wa-screen h3 { font-family: inherit; font-weight: 500; letter-spacing: 0; line-height: 1.25; }
 
     .hero-line {
-      font-family: 'Frank Ruhl Libre', Georgia, serif;
-      font-weight: 500;
-      font-size: clamp(26px, 4.8vw, 52px);
-      line-height: 1.28;
-      letter-spacing: 0;
-      color: #2A2825;
+      font-family: 'Assistant', system-ui, sans-serif;
+      font-weight: 800;
+      font-size: clamp(28px, 4.8vw, 52px);
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: #1A1715;
     }
-    .hero-line-follow {
-      display: block;
-      margin-top: 0.28em;
-    }
-    @media (max-width: 767px) {
-      .hero-line { font-size: 28px; line-height: 1.34; }
+    .hero-ink { color: #1A1715; }
+    .hero-rose { color: #C96074; }
+    @media (min-width: 768px) {
+      .hero-band-inner {
+        background: radial-gradient(ellipse 78% 72% at 50% 48%,
+          rgba(253,250,247,0.88) 0%,
+          rgba(253,250,247,0.62) 62%,
+          rgba(253,250,247,0) 100%);
+        padding: 18px 16px 20px;
+        border-radius: 18px;
+      }
     }
 
     .wa-green { color: #25D366; }
@@ -320,7 +326,7 @@
     .people-row svg { width: 12px; height: 12px; }
     .person-on  { color: #8FCFB8; }
     .person-off { color: #C3D6CD; opacity: 0.55; }
-    .scenario-value { font-family: 'Frank Ruhl Libre', Georgia, serif; font-weight: 700; font-size: 24px; line-height: 1.1; color: #2E7D64; }
+    .scenario-value { font-family: 'Assistant', system-ui, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.1; color: #2E7D64; }
     .scenario-unit { font-size: 12px; color: #8A8580; margin-top: 5px; }
 
     .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
@@ -400,7 +406,7 @@
     }
 
     .price-amount {
-      font-family: 'Frank Ruhl Libre', Georgia, serif; font-weight: 700;
+      font-family: 'Assistant', system-ui, sans-serif; font-weight: 800;
       font-size: 2.15rem; line-height: 1.1; color: #2A2825;
     }
 
@@ -528,16 +534,12 @@
       <div class="hero-band-inner">
         <p class="hero-label">לסלונים וקליניקות</p>
         <h1 class="hero-line">
-          השקעת כדי להביא לקוחות.
-          <span class="hero-line-follow hero-follow-desktop">גילי עונה להן בווטסאפ וגם מזמינה אותן לקבוע שוב.</span>
-          <span class="hero-follow-sr">גילי עונה להן בווטסאפ וגם מזמינה אותן לקבוע שוב.</span>
+          <span class="hero-ink">השקעת כדי להביא לקוחות.</span>
+          <br />
+          <span class="hero-rose">גילי עונה להן בווטסאפ וגם מזמינה אותן לקבוע שוב.</span>
         </h1>
       </div>
     </div>
-  </div>
-
-  <div class="hero-follow-mobile max-w-3xl mx-auto px-5 md:px-8 pt-8 text-center">
-    <p class="hero-line" aria-hidden="true">גילי עונה להן בווטסאפ וגם מזמינה אותן לקבוע שוב.</p>
   </div>
 
   <div class="max-w-3xl mx-auto px-5 md:px-8 py-12 md:py-16 text-center">
@@ -555,7 +557,7 @@
           <span class="wa-daystamp">יום שני, 21 בדצמבר</span>
 
           <div class="wa-msg wa-bubble out">
-            היי, אפשר לקבוע פן לתספורת ביום שני אחר הצהריים?
+            היי, אפשר לקבוע תספורת ופן ביום שני אחר הצהריים?
             <span class="wa-time">10:10 <svg class="wa-ticks" viewBox="0 0 15 10" aria-hidden="true"><path d="M1 5.4 L3.6 8 L8.6 2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.4 5.4 L8 8 L13 2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
 
