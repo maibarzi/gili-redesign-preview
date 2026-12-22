@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>גילי – מנהלת לך את הוואטסאפ והלקוחות חוזרות</title>
-  <meta name="description" content="גילי עונה בוואטסאפ 24/7, קובעת תורים ודואגת שהלקוחות יחזרו — כדי שלא תאבדו כסף על הודעות שפוספסו ומעקב שנשכח." />
+  <meta name="description" content="גילי עונה בוואטסאפ 24/7, קובעת תורים ודואגת שהלקוחות יחזרו — כדי שלא תאבדי כסף על הודעות שפוספסו ומעקב שנשכח." />
 
   <!-- Open Graph -->
   <meta property="og:title" content="גילי – מנהלת לך את הוואטסאפ והלקוחות חוזרות" />
@@ -80,171 +80,58 @@
     * { box-sizing: border-box; }
     img, svg { max-width: 100%; }
 
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal { opacity: 1; transform: none; }
     .reveal.visible { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
 
-    .hero-media {
-      display: grid;
-      width: 100%;
-      aspect-ratio: 1600 / 900;
-    }
-    .hero-media > * { grid-column: 1; grid-row: 1; min-width: 0; }
-    .hero-img {
-      display: block; width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: center center;
-    }
-    .hero-scrim {
-      background: radial-gradient(ellipse 62% 58% at 50% 46%,
-        rgba(253,250,247,0.80) 0%,
-        rgba(253,250,247,0.67) 44%,
-        rgba(253,250,247,0.24) 74%,
-        rgba(253,250,247,0) 100%);
-    }
-    @media (max-width: 767px) {
-      .hero-scrim {
-        background: linear-gradient(90deg,
-          rgba(253,250,247,0.94) 0%,
-          rgba(253,250,247,0.88) 42%,
-          rgba(253,250,247,0.42) 64%,
-          rgba(253,250,247,0.08) 100%);
-      }
-    }
-    .hero-band-content {
-      position: relative; z-index: 2;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      text-align: center; padding: 14px 20px;
-    }
-    @media (min-width: 768px) { .hero-band-content { padding-left: 32px; padding-right: 32px; } }
-    .hero-band-inner { width: 100%; max-width: 86vw; margin-left: auto; margin-right: auto; }
-    @media (min-width: 768px) { .hero-band-inner { max-width: min(760px, 62vw); } }
-    @media (max-width: 767px) {
-      .hero-media {
-        display: flex;
-        flex-direction: column;
-        aspect-ratio: auto;
-        background: #FDFAF7;
-      }
-      .hero-media > * { grid-column: auto; grid-row: auto; }
-      .hero-img {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 1600 / 900;
-        object-fit: cover;
-        /* Full frame: woman stays unclipped, and the left salon
-           chair, mirror, and flowers remain visible. */
-        object-position: center center;
-      }
-      .hero-scrim { display: none; }
-      .hero-band-content {
-        display: flex;
-        align-items: stretch;
-        justify-content: center;
-        text-align: right;
-        padding: 18px 16px 16px;
-      }
-      .hero-band-inner { width: 100%; max-width: none; margin: 0; }
-      .hero-line { font-size: 32px; line-height: 1.28; }
-      .hero-lead { font-size: 21px; }
-      .hero-label { white-space: normal; max-width: 100%; }
-      .hero-band-inner {
-        background: #FDFAF7;
-        padding: 4px 2px 8px;
-        border-radius: 0;
-      }
-    }
-    .hero-label {
-      display: inline-block;
-      font-size: 14px; font-weight: 500;
-      letter-spacing: 0.01em;
-      color: var(--he-ink);
-      background: rgba(232,160,168,0.32);
-      border: 1px solid rgba(232,160,168,0.55);
-      border-radius: 999px; padding: 5px 13px;
-      margin-bottom: 14px;
-    }
-    @media (min-width: 768px) { .hero-label { font-size: 14px; padding: 6px 16px; margin-bottom: 20px; } }
-
-    h1, h2, h3, .hero-line, .font-serif, .price-amount, .scenario-value, .privacy-dialog h2 {
-      font-family: var(--he-font);
-    }
-    h2, h3, .font-serif, h2.font-bold, h3.font-bold, .font-serif.font-bold {
-      font-weight: 500; letter-spacing: -0.012em; line-height: 1.28;
-      color: var(--he-ink);
-    }
-    .wa-screen h3 { font-family: inherit; font-weight: 500; letter-spacing: 0; line-height: 1.25; }
-
-    .hero-line {
-      font-family: var(--he-font);
-      font-weight: 500;
-      font-size: clamp(30px, 3.9vw, 56px);
-      line-height: 1.28;
-      letter-spacing: -0.012em;
-      color: var(--he-ink);
-      text-wrap: balance;
-    }
-    .hero-wa {
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.22em;
-    }
-    .hero-wa .wa-icon {
-      width: 0.82em;
-      height: 0.82em;
-      color: #25D366;
-    }
-    .hero-lead {
-      margin: 18px auto 0;
-      max-width: min(720px, 100%);
-      color: var(--he-ink);
-      font-family: var(--he-font);
-      font-weight: 500;
-      font-size: 26px;
-      line-height: 1.35;
-      letter-spacing: -0.01em;
-      text-wrap: balance;
-    }
-    .hero-scroll {
-      display: inline-flex;
-      margin-top: 14px;
-      color: #8A8580;
-      font-size: 22px;
-      line-height: 1;
-      text-decoration: none;
-    }
-    .hero-card-cta { margin-top: 36px; }
-    @media (min-width: 768px) and (max-width: 1099px) {
-      .hero-line { font-size: 40px; }
-      .hero-lead { font-size: 22px; }
+    .hero-media { position: relative; isolation: isolate; overflow: hidden; }
+    .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: -2; }
+    .hero-scrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(253,250,247,.35), rgba(253,250,247,.94) 34%, rgba(253,250,247,.95) 65%, rgba(253,250,247,.08) 80%); }
+    .hero-layout { display: grid; grid-template-columns: 23% 49% 28%; align-items: center; max-width: 1600px; margin: auto; min-height: 650px; padding: 48px 32px; }
+    .hero-copy { grid-column: 2; grid-row: 1; padding: 0 24px; min-width: 0; }
+    .hero-label { display: inline-block; font-size: 14px; background: #f5dce0; border: 1px solid #E8A0A8; border-radius: 999px; padding: 6px 14px; margin-bottom: 20px; }
+    .hero-line { font-size: clamp(32px, 3.4vw, 52px); font-weight: 500; line-height: 1.25; letter-spacing: -.012em; text-wrap: balance; }
+    .hero-wa { white-space: nowrap; display: inline-flex; align-items: center; gap: .22em; }
+    .hero-wa .wa-icon { width: .82em; height: .82em; color: #25D366; }
+    .hero-lead { font-size: 26px; margin-top: 16px; }
+    .hero-card-cta { margin-top: 26px; justify-content: flex-start !important; }
+    .hero-primary, .hero-secondary { display: inline-flex; align-items: center; justify-content: center; padding: 14px 18px; border-radius: 12px; font-size: 15px; font-weight: 500; }
+    .hero-primary { background: #E8A0A8; }
+    .hero-primary:hover { background: #DE9099; }
+    .hero-secondary { border: 1px solid #d5c7be; background: #FDFAF7; }
+    .hero-features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 0; list-style: none; margin: 22px 0 12px; font-size: 14px; line-height: 1.5; }
+    .hero-features li::before { content: '✓'; color: #2E7D64; margin-inline-end: 5px; }
+    .hero-note { font-size: 14px; color: #6F655E; line-height: 1.6; margin-top: 8px; }
+    .hero-phone { grid-column: 3; grid-row: 1; width: 100%; max-width: 320px; margin: auto; text-align: center; }
+    .phone-shell { background: #302722; padding: 8px; border-radius: 38px; box-shadow: 0 12px 30px #30272225; }
+    .phone-top { display: flex; justify-content: space-between; padding: 9px 18px 12px; color: #fff; font-size: 14px; direction: ltr; }
+    .hero-phone .wa-header-text p { font-size: 14px; }
+    .hero-phone .wa-screen { border-radius: 16px; box-shadow: none; }
+    .hero-phone .wa-body { padding: 18px 12px 28px; gap: 10px; min-height: 320px; }
+    .hero-phone .wa-bubble { font-size: 16px; max-width: 90%; padding: 9px 11px; }
+    .message-speaker { display: block; font-size: 14px; color: #59715e; margin-bottom: 3px; }
+    .phone-compose { display: flex; justify-content: space-between; background: #fafafa; padding: 12px 16px; color: #6F655E; font-size: 14px; }
+    .phone-home { width: 35%; height: 4px; background: #ddd; border-radius: 4px; margin: 12px auto 5px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #2E7D64; outline-offset: 4px; }
+    @media (max-width: 1099px) and (min-width: 768px) {
+      .hero-layout { grid-template-columns: 12% 53% 35%; padding: 36px 20px; }
+      .hero-copy { padding: 0 18px; }
+      .hero-scrim { background: linear-gradient(90deg, #fdfaf766, #fdfaf7ed 35%, #fdfaf7ed 75%, #fdfaf766); }
     }
     @media (max-width: 767px) {
-      .hero-line { font-size: 30px; line-height: 1.28; }
-      .hero-lead { font-size: 21px; margin-top: 14px; }
-      .hero-card-cta { margin-top: 24px; }
-      .hero-scroll { margin-top: 10px; }
-    }
-    @media (min-width: 768px) {
-      .hero-band-inner {
-        background: radial-gradient(ellipse 78% 72% at 50% 48%,
-          rgba(253,250,247,0.88) 0%,
-          rgba(253,250,247,0.62) 62%,
-          rgba(253,250,247,0) 100%);
-        padding: 18px 16px 20px;
-        border-radius: 18px;
-      }
-    }
-    @media (min-width: 768px) and (max-width: 1099px) {
-      .hero-band-content { padding-top: 10px; padding-bottom: 10px; }
-      .hero-band-inner { padding: 12px 14px 14px; }
-      .hero-lead { margin-top: 16px; }
-      .hero-card-cta { margin-top: 28px; }
-      .hero-scroll { margin-top: 10px; }
+      .hero-layout { display: flex; flex-direction: column; min-height: auto; padding: 32px 20px 28px; gap: 26px; }
+      .hero-copy { padding: 0; width: 100%; }
+      .hero-img { object-position: 76% bottom; }
+      .hero-scrim { background: linear-gradient(#FDFAF7 0%, #fdfaf7f5 45%, #fdfaf788 100%); }
+      .hero-line { font-size: 34px; }
+      .hero-lead { font-size: 23px; margin-top: 12px; }
+      .hero-card-cta { margin-top: 22px; }
+      .hero-card-cta a { width: 100%; }
+      .hero-features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; margin-top: 18px; }
+      .hero-phone { max-width: 320px; }
     }
 
     .wa-green { color: #25D366; }
@@ -342,15 +229,6 @@
       word-break: break-word;
     }
 
-    .wa-msg { opacity: 0; transform: translateY(6px); }
-    @media (prefers-reduced-motion: no-preference) {
-      .wa-msg.show { animation: msgIn 0.3s ease forwards; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .wa-msg { opacity: 1; transform: none; }
-    }
-    @keyframes msgIn { to { opacity: 1; transform: none; } }
-
     .wa-caption {
       text-align: center; font-size: 14px; color: #8A8580;
       margin-top: 14px;
@@ -387,19 +265,7 @@
       background: #E7F4EF; border: 1px solid rgba(143,207,184,0.45);
       border-radius: 14px; padding: 18px 14px; text-align: center;
     }
-    .scenario-rate {
-      font-size: 14px; font-weight: 500;
-      color: #2E7D64; margin-bottom: 12px;
-    }
-    .people-row {
-      display: flex; flex-wrap: wrap; gap: 3px; justify-content: center;
-      margin: 0 auto 14px; max-width: 78px;
-    }
-    .people-row svg { width: 12px; height: 12px; }
-    .person-on  { color: #8FCFB8; }
-    .person-off { color: #C3D6CD; opacity: 0.55; }
     .scenario-value { font-family: var(--he-font); font-weight: 500; font-size: 24px; line-height: 1.1; color: #2E7D64; }
-    .scenario-unit { font-size: 14px; color: #8A8580; margin-top: 5px; }
 
     .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
     .faq-answer.open { max-height: 480px; }
@@ -534,6 +400,7 @@
       pointer-events: auto;
       transform: none;
     }
+    a.wa-float.whatsapp-cta { padding: 0; }
     .wa-float .wa-icon { width: 26px; height: 26px; color: #fff; }
     @media (max-width: 767px) {
       .wa-float { bottom: 18px; }
@@ -579,17 +446,11 @@
         </div>
       </nav>
 
-      <!-- EDITABLE: primary CTA uses DEMO_URL -->
-      <a href="#" id="nav-cta" class="demo-cta whatsapp-cta hidden md:inline-flex items-center gap-2 bg-rose text-ink text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-roseDeep transition-colors">
-        <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
-        נסו את גילי בלייב בוואטסאפ
-      </a>
+      <!-- Browser demo; business WhatsApp links are separate. -->
+      <a href="https://maibarzilay.app.n8n.cloud/webhook/gili-il-demo-chat/chat" id="nav-cta" class="demo-cta whatsapp-cta hidden md:inline-flex items-center gap-2 bg-rose text-ink text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-roseDeep transition-colors" target="_blank" rel="noopener noreferrer" title="הדמו נפתח בדפדפן בלשונית חדשה"><span>נסי לקבוע תור עם גילי</span></a>
 
       <div class="flex md:hidden items-center gap-3">
-        <a href="#" id="nav-cta-mobile" class="demo-cta whatsapp-cta inline-flex items-center gap-1.5 bg-rose text-ink text-xs font-semibold px-3 py-2 rounded-xl hover:bg-roseDeep transition-colors">
-          <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
-          נסו בלייב
-        </a>
+        <a href="https://maibarzilay.app.n8n.cloud/webhook/gili-il-demo-chat/chat" id="nav-cta-mobile" class="demo-cta whatsapp-cta inline-flex items-center gap-1.5 bg-rose text-ink text-xs font-semibold px-3 py-2 rounded-xl hover:bg-roseDeep transition-colors" target="_blank" rel="noopener noreferrer" title="הדמו נפתח בדפדפן בלשונית חדשה"><span>נסי לקבוע תור עם גילי</span></a>
         <button id="menu-toggle" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="mobile-menu" class="p-1 text-ink">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
@@ -621,206 +482,72 @@
 
 
 <section id="hero" class="bg-canvas">
-
   <div class="hero-media">
     <img src="/assets/hero-salon.jpg" alt="" aria-hidden="true" class="hero-img" />
     <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="hero-band-content">
-      <div class="hero-band-inner">
+    <div class="hero-layout">
+      <div class="hero-copy">
         <p class="hero-label">לסלונים וקליניקות</p>
         <h1 class="hero-line">
           גילי מנהלת לך את <span class="hero-wa">הוואטסאפ<svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg></span>
         </h1>
         <p class="hero-lead">והלקוחות חוזרות</p>
         <div class="cta-row hero-card-cta">
-          <a href="#" class="demo-cta whatsapp-cta inline-flex items-center justify-center gap-2 bg-rose text-ink font-semibold px-7 py-3.5 rounded-xl hover:bg-roseDeep transition-colors text-sm">
-            <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
-            נסו את גילי בלייב בוואטסאפ
-          </a>
-          <a href="#" class="contact-cta whatsapp-cta inline-flex items-center justify-center gap-2 text-ink font-semibold bg-canvas border border-line px-7 py-3.5 rounded-xl hover:bg-roseSoft transition-colors text-sm">
-            <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
-            כתבו לנו בוואטסאפ ונתאים לעסק שלך
-          </a>
+          <a href="https://maibarzilay.app.n8n.cloud/webhook/gili-il-demo-chat/chat" class="demo-cta hero-primary" target="_blank" rel="noopener noreferrer" title="הדמו נפתח בדפדפן בלשונית חדשה">נסי לקבוע תור עם גילי</a>
+          <a href="https://wa.me/436604088773?text=%D7%94%D7%99%D7%99%20%D7%92%D7%99%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%90%D7%99%D7%9D%20%D7%90%D7%AA%20%D7%92%D7%99%D7%9C%D7%99%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." class="contact-cta hero-secondary" target="_blank" rel="noopener noreferrer">בואי נתאים את גילי לעסק שלך</a>
         </div>
-        <a href="#phone1" class="hero-scroll" aria-label="המשך למטה">↓</a>
+        <ul class="hero-features" aria-label="היכולות של גילי">
+          <li>מענה ללקוחות <bdi>24/7</bdi></li>
+          <li>קביעה ושינוי תורים ביומן</li>
+          <li>תזכורות לפני הטיפול</li>
+          <li>הזמנה אוטומטית לחזור</li>
+        </ul>
+        <p class="hero-note">הדמו נפתח בדפדפן · התאמה לעסק בשיחת וואטסאפ</p>
+        <p class="hero-note">תזכורות והזמנות לחזור כלולות במסלול <bdi>Pro</bdi>.</p>
       </div>
-    </div>
-  </div>
-
-  <div class="max-w-3xl mx-auto px-5 md:px-8 py-12 md:py-16 text-center">
-
-    <div class="reveal">
-      <div class="wa-screen w-full max-w-[420px] mx-auto" id="phone1">
-        <div class="wa-header">
-          <div class="wa-avatar">מ</div>
-          <div class="wa-header-text">
-            <h3>סטודיו מיה</h3>
-            <p>מחוברת</p>
+      <figure class="hero-phone">
+        <div class="phone-shell">
+          <div class="phone-top" aria-hidden="true"><span>9:41</span><span>● ● ●</span></div>
+          <div class="wa-screen">
+            <div class="wa-header"><div class="wa-avatar">ג</div><div class="wa-header-text"><h3>גילי · סטודיו מיה</h3><p>דוגמה לשיחה</p></div></div>
+            <div class="wa-body">
+              <div class="wa-bubble out"><span class="message-speaker">לקוחה</span>היי, אפשר לקבוע תור לחמישי?</div>
+              <div class="wa-bubble in"><span class="message-speaker">גילי</span>בשמחה, נוח לך ב־<bdi>10:00</bdi> או ב־<bdi>12:30</bdi>?</div>
+              <div class="wa-bubble out"><span class="message-speaker">לקוחה</span><bdi>12:30</bdi> מעולה</div>
+              <div class="wa-bubble in"><span class="message-speaker">גילי</span>קבענו 💚 התור כבר ביומן.</div>
+            </div>
+            <div class="phone-compose" aria-hidden="true">הודעה <span>＋</span></div>
           </div>
+          <div class="phone-home" aria-hidden="true"></div>
         </div>
-        <div class="wa-body" id="chat1">
-          <span class="wa-daystamp">יום שני, 21 בדצמבר</span>
-
-          <div class="wa-msg wa-bubble out">
-            היי, אפשר לקבוע תספורת ופן ביום שני אחר הצהריים?
-            <span class="wa-time">10:10 <svg class="wa-ticks" viewBox="0 0 15 10" aria-hidden="true"><path d="M1 5.4 L3.6 8 L8.6 2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.4 5.4 L8 8 L13 2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </div>
-
-          <div class="wa-msg wa-bubble in">
-            היי נועה, בשמחה. יש לי 15:00 או 16:30. מה יותר נוח לך?
-            <span class="wa-time">10:10</span>
-          </div>
-
-          <div class="wa-msg wa-bubble out">
-            16:30 מעולה
-            <span class="wa-time">10:11 <svg class="wa-ticks" viewBox="0 0 15 10" aria-hidden="true"><path d="M1 5.4 L3.6 8 L8.6 2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.4 5.4 L8 8 L13 2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </div>
-
-          <div class="wa-msg wa-bubble in">
-            מעולה, נועה. קבעתי לך את התור.<br>
-            יום שני, 21 בדצמבר 2026<br>
-            16:30<br>
-            תספורת ופן<br>
-            סטודיו מיה, דיזנגוף 120, תל אביב<br>
-            מחכות לך
-            <span class="wa-time">10:11</span>
-          </div>
-
-          <div class="wa-msg wa-bubble out">
-            רגע, אפשר להזיז ל־17:00?
-            <span class="wa-time">10:14 <svg class="wa-ticks" viewBox="0 0 15 10" aria-hidden="true"><path d="M1 5.4 L3.6 8 L8.6 2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.4 5.4 L8 8 L13 2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </div>
-
-          <div class="wa-msg wa-bubble in">
-            בטח. העברתי את התור ל־17:00 באותו יום. היומן כבר מעודכן.
-            <span class="wa-time">10:14</span>
-          </div>
-
-          <div class="wa-divider wa-msg">
-            <span class="wa-divider-main">חמישה שבועות אחרי הביקור</span>
-            <span class="wa-divider-date">25 בינואר 2027</span>
-          </div>
-
-          <div class="wa-msg wa-bubble in">
-            היי נועה, עבר קצת זמן מהתספורת האחרונה. רוצה שנקבע לך תור חדש השבוע?
-            <span class="wa-time">09:05</span>
-          </div>
-
-          <div class="wa-msg wa-bubble out">
-            כן, אשמח. עדיף לי בוקר.
-            <span class="wa-time">11:08 <svg class="wa-ticks" viewBox="0 0 15 10" aria-hidden="true"><path d="M1 5.4 L3.6 8 L8.6 2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.4 5.4 L8 8 L13 2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <p class="text-sm text-muted mt-8">
-      דמו של 30 שניות · מחיר שקוף · בלי התחייבות ארוכה
-    </p>
-
-  </div>
-</section>
-
-
-<section class="py-24 md:py-32 bg-mintSoft">
-  <div class="max-w-6xl mx-auto px-5 md:px-8">
-
-    <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl leading-tight text-ink mb-4 max-w-4xl reveal font-bold">
-      ככה הלקוחה רואה את העסק שלך <span class="wa-mention"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg><span class="wa-green">בוואטסאפ</span></span>
-    </h2>
-    <p class="font-medium text-ink mb-14 max-w-4xl reveal" style="transition-delay:0.1s">הכול בשם הסטודיו, בלי אפליקציה להורדה.</p>
-
-    <div class="grid lg:grid-cols-2 gap-8 lg:gap-7 reveal" style="transition-delay:0.1s">
-
-      <div class="wa-screen w-full max-w-[420px] mx-auto lg:max-w-none">
-        <div class="wa-header">
-          <div class="wa-avatar">מ</div>
-          <div class="wa-header-text">
-            <h3>סטודיו מיה</h3>
-            <p>מחוברת</p>
-          </div>
-        </div>
-        <div class="wa-body">
-          <span class="wa-daystamp">יום שני</span>
-          <div class="wa-bubble out">
-            היי, אפשר לקבוע לק ג׳ל לשבוע הבא?
-            <span class="wa-time">18:02 <svg class="wa-ticks" viewBox="0 0 15 10" aria-hidden="true"><path d="M1 5.4 L3.6 8 L8.6 2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.4 5.4 L8 8 L13 2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </div>
-          <div class="wa-bubble in">
-            היי, ברוכה הבאה לסטודיו מיה. יש יום שנוח לך במיוחד?
-            <span class="wa-time">18:02</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="wa-screen w-full max-w-[420px] mx-auto lg:max-w-none">
-        <div class="wa-header">
-          <div class="wa-avatar">מ</div>
-          <div class="wa-header-text">
-            <h3>סטודיו מיה</h3>
-            <p>מחוברת</p>
-          </div>
-        </div>
-        <div class="wa-body">
-          <span class="wa-daystamp">יום שלישי</span>
-          <div class="wa-bubble in">
-            היי יעל, התגעגענו. בא לך לחזור בשבוע הבא לטיפול גבות?
-            <span class="wa-time">10:12</span>
-          </div>
-          <div class="wa-bubble out">
-            כן, רביעי בבוקר יהיה מושלם.
-            <span class="wa-time">10:14 <svg class="wa-ticks" viewBox="0 0 15 10" aria-hidden="true"><path d="M1 5.4 L3.6 8 L8.6 2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.4 5.4 L8 8 L13 2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </div>
-        </div>
-      </div>
-
-      <div class="wa-screen w-full max-w-[420px] mx-auto lg:max-w-none">
-        <div class="wa-header">
-          <div class="wa-avatar">מ</div>
-          <div class="wa-header-text">
-            <h3>סטודיו מיה</h3>
-            <p>מחוברת</p>
-          </div>
-        </div>
-        <div class="wa-body">
-          <span class="wa-daystamp">יום רביעי</span>
-          <div class="wa-bubble in">
-            היי שירה, תודה שהגעת אתמול. אם היה לך נעים, נשמח לביקורת קצרה בגוגל.<br>
-            <a class="wa-link" href="#" onclick="return false;">google.com/maps · סטודיו מיה</a>
-            <span class="wa-time">09:05</span>
-          </div>
-          <div class="wa-bubble out">
-            תודה, היה מעולה כמו תמיד
-            <span class="wa-time">09:21 <svg class="wa-ticks" viewBox="0 0 15 10" aria-hidden="true"><path d="M1 5.4 L3.6 8 L8.6 2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.4 5.4 L8 8 L13 2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </div>
-        </div>
-      </div>
-
-      <div class="wa-screen w-full max-w-[420px] mx-auto lg:max-w-none">
-        <div class="wa-header">
-          <div class="wa-avatar">מ</div>
-          <div class="wa-header-text">
-            <h3>סטודיו מיה</h3>
-            <p>מחוברת</p>
-          </div>
-        </div>
-        <div class="wa-body">
-          <span class="wa-daystamp">יום חמישי</span>
-          <div class="wa-bubble in">
-            היי תמר, רק עדכון קצר: עד סוף החודש יש 10% הנחה על צבע. תכתבי לי אם בא לך לקבוע.
-            <span class="wa-time">14:20</span>
-          </div>
-          <div class="wa-bubble out">
-            איזה כיף. אז אני קובעת לשבוע הבא.
-            <span class="wa-time">14:26 <svg class="wa-ticks" viewBox="0 0 15 10" aria-hidden="true"><path d="M1 5.4 L3.6 8 L8.6 2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.4 5.4 L8 8 L13 2.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-          </div>
-        </div>
-      </div>
-
+        <figcaption class="hero-note">כך יכולה להיראות קביעת תור עם גילי</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
+
+<section class="py-16 md:py-20 bg-roseSoft" aria-labelledby="retention-title">
+  <div class="max-w-5xl mx-auto px-5 md:px-8 grid md:grid-cols-2 gap-10 items-center">
+    <div>
+      <p class="text-sm text-muted mb-3">שמירה על קשר · מסלול <bdi>Pro</bdi></p>
+      <h2 id="retention-title" class="text-3xl md:text-4xl mb-5">גם אחרי הטיפול, הקשר ממשיך</h2>
+      <p class="text-muted leading-relaxed">את בוחרת מתי מתאים להזמין לקוחה לחזור. גילי שולחת הודעה אישית בשם העסק, והלקוחה יכולה לקבוע את הטיפול הבא באותה שיחה.</p>
+    </div>
+    <figure>
+      <div class="wa-screen w-full max-w-[420px] mx-auto">
+        <div class="wa-header"><div class="wa-avatar">מ</div><div class="wa-header-text"><h3>סטודיו מיה</h3><p>דוגמה להזמנה לחזור</p></div></div>
+        <div class="wa-body">
+          <span class="wa-daystamp">חמישה שבועות אחרי הביקור</span>
+          <div class="wa-bubble in">היי נועה, עבר קצת זמן מהתספורת האחרונה. רוצה שנקבע לך תור חדש השבוע?</div>
+          <div class="wa-bubble out">כן, אשמח. עדיף לי בוקר.</div>
+          <div class="wa-bubble in">בשמחה, יום רביעי ב־<bdi>10:00</bdi> מתאים לך?</div>
+        </div>
+      </div>
+      <figcaption class="wa-caption">הזמנות לחזור כלולות במסלול <bdi>Pro</bdi></figcaption>
+    </figure>
+  </div>
+</section>
 
 <section id="kundenbindung" class="py-24 md:py-32">
   <div class="max-w-5xl mx-auto px-5 md:px-8">
@@ -939,7 +666,7 @@
             לקוחות שלא חזרו מקבלות הזמנה בזמן, בלי שתזכרי לבד.
           </h3>
           <p class="text-muted text-sm md:text-base leading-relaxed">
-            אחרי מספר שבועות שקבעתן יחד, גילי שולחת הזמנה לחזור. במסלול המלא יש גם תזכורות, ביקורות גוגל ועדכונים.
+            אחרי מספר שבועות שקבעתן יחד, גילי שולחת הזמנה לחזור. במסלול <bdi>Pro</bdi> יש גם תזכורות, ביקורות גוגל ועדכונים.
           </p>
         </div>
       </div>
@@ -983,10 +710,10 @@
 
     <div class="mb-12 reveal">
       <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl leading-tight text-ink mb-5 font-bold">
-        כמה כסף חוזר כשלקוחות קובעות שוב
+        מה המשמעות של עוד כמה תורים בחודש?
       </h2>
       <p class="text-muted text-base md:text-lg leading-relaxed max-w-2xl">
-        הזיני כמה לקוחות את מטפלת בממוצע בחודש, ומה מחיר טיפול ממוצע בשקלים.
+        בחרי מספר תורים נוספים בחודש ומחיר טיפול ממוצע בשקלים, ובדקי מה תהיה ההכנסה הנוספת לפני הוצאות בתרחיש שבחרת.
       </p>
     </div>
 
@@ -994,37 +721,41 @@
 
       <div class="grid sm:grid-cols-2 gap-5 mb-9">
         <div>
-          <label class="calc-label" for="calc-clients">כמה לקוחות את מטפלת בממוצע בחודש?</label>
+          <label class="calc-label" for="calc-appointments">כמה תורים נוספים בחודש?</label>
           <div class="calc-field">
-            <input type="number" id="calc-clients" class="calc-input" value="80" min="0" max="10000" step="1" inputmode="numeric" />
+            <input type="number" id="calc-appointments" class="calc-input" value="3" min="0" max="10000" step="1" inputmode="numeric" />
           </div>
         </div>
         <div>
           <label class="calc-label" for="calc-price">מה מחיר טיפול ממוצע?</label>
           <div class="calc-field">
-            <input type="number" id="calc-price" class="calc-input has-suffix" value="220" min="0" max="10000" step="1" inputmode="numeric" />
+            <input type="number" id="calc-price" class="calc-input has-suffix" value="220" min="0" max="10000" step="0.01" inputmode="decimal" />
             <span class="calc-suffix">₪</span>
           </div>
         </div>
       </div>
 
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="scenario-grid">
+      <div class="scenario-card" aria-live="polite" aria-atomic="true">
+        <p class="mb-3">הכנסה נוספת לחודש, לפני הוצאות</p>
+        <output id="scenario-total" class="scenario-value" dir="ltr">660 ₪</output>
+        <p id="scenario-error" class="mt-3" hidden>הזיני מספר תורים שלם ומחיר טיפול, בין 0 ל־10,000.</p>
+        <p id="scenario-equation" class="mt-3" dir="ltr">3 × 220 ₪ = 660 ₪</p>
       </div>
 
       <p class="text-sm text-muted mt-7 leading-relaxed">
-        הערכה להמחשה לפי הנתונים שהזנת. לא מדובר בנתון סטטיסטי.
+        זהו תרחיש היפותטי שאת בוחרת, לא תחזית ולא הבטחה לתוצאה. החישוב מתייחס רק לתורים נוספים בזכות גילי, מעבר לתורים שהיו נקבעים ממילא. זו הכנסה לפני הוצאות, ולא רווח.
       </p>
 
     </div>
 
     <div class="mt-10 reveal cta-row" style="transition-delay:0.2s; justify-content:flex-start;">
-      <a href="#" class="demo-cta whatsapp-cta inline-flex items-center justify-center gap-2 bg-rose text-ink font-semibold px-7 py-3.5 rounded-xl hover:bg-roseDeep transition-colors text-sm">
-        <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
-        נסו את גילי בלייב בוואטסאפ
+      <a href="https://maibarzilay.app.n8n.cloud/webhook/gili-il-demo-chat/chat" class="demo-cta whatsapp-cta inline-flex items-center justify-center gap-2 bg-rose text-ink font-semibold px-7 py-3.5 rounded-xl hover:bg-roseDeep transition-colors text-sm" target="_blank" rel="noopener noreferrer" title="הדמו נפתח בדפדפן בלשונית חדשה">
+        <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i>
+        נסי לקבוע תור עם גילי
       </a>
-      <a href="#" class="contact-cta whatsapp-cta inline-flex items-center justify-center gap-2 text-ink font-semibold bg-canvas border border-line px-7 py-3.5 rounded-xl hover:bg-roseSoft transition-colors text-sm">
+      <a href="https://wa.me/436604088773?text=%D7%94%D7%99%D7%99%20%D7%92%D7%99%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%90%D7%99%D7%9D%20%D7%90%D7%AA%20%D7%92%D7%99%D7%9C%D7%99%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." class="contact-cta whatsapp-cta inline-flex items-center justify-center gap-2 text-ink font-semibold bg-canvas border border-line px-7 py-3.5 rounded-xl hover:bg-roseSoft transition-colors text-sm" target="_blank" rel="noopener noreferrer">
         <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
-        כתבו לנו בוואטסאפ ונתאים לעסק שלך
+        בואי נתאים את גילי לעסק שלך
       </a>
     </div>
 
@@ -1058,6 +789,14 @@
 </section>
 
 
+<!-- Hebrew translation of Parisa's original testimonial in /index.html. -->
+<section class="pt-16 md:pt-20" aria-label="החוויה של פריסה">
+  <figure class="max-w-2xl mx-auto px-5 md:px-8 text-center">
+    <blockquote class="text-2xl md:text-3xl leading-relaxed">״גילי נתנה לי שקט: לקוחות שפונות ישירות לסלון בוואטסאפ קובעות תור מיד, בלי שאצטרך לעשות דבר. זו דרך טובה לשמור על קשר עם הלקוחות שלי, וגם הן מתלהבות.״</blockquote>
+    <figcaption class="mt-6 text-sm text-muted"><span class="font-semibold text-ink">פריסה (Parisa)</span> · <bdi>Yellow Beauty Studio</bdi>, וינה</figcaption>
+  </figure>
+</section>
+
 <!-- EDITABLE: Pricing details -->
 <section id="pakete" class="py-24 md:py-32">
   <div class="max-w-5xl mx-auto px-5 md:px-8">
@@ -1072,10 +811,10 @@
     <div class="grid md:grid-cols-2 gap-6 md:gap-8 reveal" style="transition-delay:0.1s">
 
       <div class="flex flex-col bg-white border border-line rounded-2xl p-7 md:p-9">
-        <p class="text-sm font-semibold text-muted mb-3">מסלול תורים</p>
+        <p class="text-sm font-semibold text-muted mb-3"><bdi>Starter</bdi></p>
         <p class="price-amount mb-1"><span dir="ltr">₪120</span> <span class="text-lg font-medium text-muted">/ חודש</span></p>
-        <h3 class="font-serif text-2xl md:text-3xl leading-tight text-ink mb-3 font-bold">בוט קביעת תורים בוואטסאפ</h3>
-        <p class="text-muted text-sm md:text-base leading-relaxed mb-7">מענה וקביעת תורים בכל שעה, ישר ליומן.</p>
+        <h3 class="font-serif text-2xl md:text-3xl leading-tight text-ink mb-3 font-bold">קביעת תורים בוואטסאפ</h3>
+        <p class="text-muted text-sm md:text-base leading-relaxed mb-7">גילי עונה ללקוחות בכל שעה וקובעת את התורים ישירות ביומן שלך.</p>
         <ul class="space-y-3 mb-8">
           <li class="flex gap-3 text-ink text-sm md:text-base leading-relaxed"><i data-lucide="check" class="w-5 h-5 text-mintDeep flex-shrink-0 mt-0.5"></i><span>מענה 24/7 <span class="wa-mention"><svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg><span class="wa-green">בוואטסאפ</span></span></span></li>
           <li class="flex gap-3 text-ink text-sm md:text-base leading-relaxed"><i data-lucide="check" class="w-5 h-5 text-mintDeep flex-shrink-0 mt-0.5"></i><span>קביעה, הזזה וביטול תורים באופן אוטומטי</span></li>
@@ -1083,21 +822,21 @@
           <li class="flex gap-3 text-ink text-sm md:text-base leading-relaxed"><i data-lucide="check" class="w-5 h-5 text-mintDeep flex-shrink-0 mt-0.5"></i><span>בלי אפליקציות להורדה ללקוחות</span></li>
         </ul>
         <div class="mt-auto pt-6 border-t border-line">
-          <a href="#" class="demo-cta whatsapp-cta flex w-full items-center justify-center gap-2 bg-white border border-ink/15 text-ink font-semibold px-6 py-3.5 rounded-xl hover:border-ink/40 transition-colors text-sm">
+          <a href="https://wa.me/436604088773?text=%D7%94%D7%99%D7%99%20%D7%92%D7%99%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%20Starter%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." data-plan="Starter" class="contact-cta whatsapp-cta flex w-full items-center justify-center gap-2 bg-white border border-ink/15 text-ink font-semibold px-6 py-3.5 rounded-xl hover:border-ink/40 transition-colors text-sm" target="_blank" rel="noopener noreferrer">
             <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
-            נסו את גילי בלייב בוואטסאפ
+            בואי נדבר על מסלול <bdi>Starter</bdi>
           </a>
         </div>
       </div>
 
       <div class="relative flex flex-col bg-white border-2 border-rose rounded-2xl p-7 md:p-9">
         <span class="absolute -top-3.5 start-7 bg-rose text-ink text-sm font-semibold px-3 py-1 rounded-xl">המסלול המומלץ</span>
-        <p class="text-sm font-semibold text-muted mb-3">מסלול מלא</p>
+        <p class="text-sm font-semibold text-muted mb-3"><bdi>Pro</bdi></p>
         <p class="price-amount mb-1"><span dir="ltr">₪250</span> <span class="text-lg font-medium text-muted">/ חודש</span></p>
-        <h3 class="font-serif text-2xl md:text-3xl leading-tight text-ink mb-3 font-bold">בוט תקשורת ושימור לקוחות מלא</h3>
-        <p class="text-muted text-sm md:text-base leading-relaxed mb-7">כל מה שבמסלול התורים, ועוד שמירה על קשר אוטומטית עם לקוחות קיימות.</p>
+        <h3 class="font-serif text-2xl md:text-3xl leading-tight text-ink mb-3 font-bold">מנהלת קשרי הלקוחות שלך</h3>
+        <p class="text-muted text-sm md:text-base leading-relaxed mb-7">כל מה שבמסלול <bdi>Starter</bdi>, וגם תזכורות, הזמנות לחזור ושמירה על קשר בין הטיפולים.</p>
         <ul class="space-y-3 mb-8">
-          <li class="flex gap-3 text-ink text-sm md:text-base leading-relaxed"><i data-lucide="check" class="w-5 h-5 text-mintDeep flex-shrink-0 mt-0.5"></i><span>כל מה שבמסלול התורים</span></li>
+          <li class="flex gap-3 text-ink text-sm md:text-base leading-relaxed"><i data-lucide="check" class="w-5 h-5 text-mintDeep flex-shrink-0 mt-0.5"></i><span>כל מה שבמסלול <bdi>Starter</bdi></span></li>
           <li class="flex gap-3 text-ink text-sm md:text-base leading-relaxed"><i data-lucide="check" class="w-5 h-5 text-mintDeep flex-shrink-0 mt-0.5"></i><span>תזכורות אוטומטיות לתורים</span></li>
           <li class="flex gap-3 text-ink text-sm md:text-base leading-relaxed"><i data-lucide="check" class="w-5 h-5 text-mintDeep flex-shrink-0 mt-0.5"></i><span>הזמנה אוטומטית ללקוחות שלא חזרו אחרי מספר שבועות מוגדר</span></li>
           <li class="flex gap-3 text-ink text-sm md:text-base leading-relaxed"><i data-lucide="check" class="w-5 h-5 text-mintDeep flex-shrink-0 mt-0.5"></i><span>בקשת ביקורות Google</span></li>
@@ -1105,9 +844,9 @@
           <li class="flex gap-3 text-ink text-sm md:text-base leading-relaxed"><i data-lucide="check" class="w-5 h-5 text-mintDeep flex-shrink-0 mt-0.5"></i><span>צ׳ק־אין חודשי לבעלת העסק</span></li>
         </ul>
         <div class="mt-auto pt-6 border-t border-line">
-          <a href="#" class="demo-cta whatsapp-cta flex w-full items-center justify-center gap-2 bg-rose text-ink font-semibold px-6 py-3.5 rounded-xl hover:bg-roseDeep transition-colors text-sm">
+          <a href="https://wa.me/436604088773?text=%D7%94%D7%99%D7%99%20%D7%92%D7%99%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9E%D7%A1%D7%9C%D7%95%D7%9C%20Pro%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." data-plan="Pro" class="contact-cta whatsapp-cta flex w-full items-center justify-center gap-2 bg-rose text-ink font-semibold px-6 py-3.5 rounded-xl hover:bg-roseDeep transition-colors text-sm" target="_blank" rel="noopener noreferrer">
             <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
-            נסו את גילי בלייב בוואטסאפ
+            בואי נדבר על מסלול <bdi>Pro</bdi>
           </a>
         </div>
       </div>
@@ -1115,13 +854,13 @@
     </div>
 
     <div class="cta-row mt-10 reveal">
-      <a href="#" class="demo-cta whatsapp-cta inline-flex items-center justify-center gap-2 bg-rose text-ink font-semibold px-7 py-3.5 rounded-xl hover:bg-roseDeep transition-colors text-sm">
-        <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
-        נסו את גילי בלייב בוואטסאפ
+      <a href="https://maibarzilay.app.n8n.cloud/webhook/gili-il-demo-chat/chat" class="demo-cta whatsapp-cta inline-flex items-center justify-center gap-2 bg-rose text-ink font-semibold px-7 py-3.5 rounded-xl hover:bg-roseDeep transition-colors text-sm" target="_blank" rel="noopener noreferrer" title="הדמו נפתח בדפדפן בלשונית חדשה">
+        <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i>
+        נסי לקבוע תור עם גילי
       </a>
-      <a href="#" class="contact-cta whatsapp-cta inline-flex items-center justify-center gap-2 text-ink font-semibold bg-canvas border border-line px-7 py-3.5 rounded-xl hover:bg-roseSoft transition-colors text-sm">
+      <a href="https://wa.me/436604088773?text=%D7%94%D7%99%D7%99%20%D7%92%D7%99%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%90%D7%99%D7%9D%20%D7%90%D7%AA%20%D7%92%D7%99%D7%9C%D7%99%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." class="contact-cta whatsapp-cta inline-flex items-center justify-center gap-2 text-ink font-semibold bg-canvas border border-line px-7 py-3.5 rounded-xl hover:bg-roseSoft transition-colors text-sm" target="_blank" rel="noopener noreferrer">
         <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
-        כתבו לנו בוואטסאפ ונתאים לעסק שלך
+        בואי נתאים את גילי לעסק שלך
       </a>
     </div>
   </div>
@@ -1215,7 +954,7 @@
           <i data-lucide="plus" class="faq-icon w-5 h-5 text-mintDeep flex-shrink-0"></i>
         </button>
         <div class="faq-answer">
-          <p class="text-muted text-sm leading-relaxed pb-6">גילי עונה בוואטסאפ, בשם העסק. אפשר לנסות קודם את דמו סטודיו מיה ולראות איך זה מרגיש ללקוחה.</p>
+          <p class="text-muted text-sm leading-relaxed pb-6">גילי עונה בוואטסאפ, בשם העסק. את יכולה לנסות קודם את דמו סטודיו מיה בדפדפן ולראות איך זה מרגיש ללקוחה.</p>
         </div>
       </div>
 
@@ -1225,7 +964,7 @@
           <i data-lucide="plus" class="faq-icon w-5 h-5 text-mintDeep flex-shrink-0"></i>
         </button>
         <div class="faq-answer">
-          <p class="text-muted text-sm leading-relaxed pb-6">זה תלוי בעסק, אבל כמה לקוחות שחוזרות בכל חודש בדרך כלל מכסות את העלות. המחשבון למעלה נותן הערכה ראשונה לפי המחירים שלך.</p>
+          <p class="text-muted text-sm leading-relaxed pb-6">זה תלוי במספר התורים הנוספים, במחיר הטיפולים ובהוצאות שלך. המחשבון למעלה מאפשר לך לבדוק תרחיש לבחירתך של הכנסה נוספת לפני הוצאות; הוא לא תחזית או הבטחה לתוצאה.</p>
         </div>
       </div>
 
@@ -1240,16 +979,16 @@
       רוצה לראות את גילי עובדת עכשיו?
     </h2>
     <p class="text-muted text-base md:text-lg leading-relaxed mb-10">
-      נסי את הדמו החי של סטודיו מיה. שלושים שניות, בלי שיחת מכירה.
+      נסי לקבוע תור בדמו של סטודיו מיה, שנפתח בדפדפן. בלי שיחת מכירה.
     </p>
     <div class="cta-row mb-5">
-      <a href="#" class="demo-cta whatsapp-cta inline-flex items-center justify-center gap-2 bg-rose text-ink font-semibold px-8 py-4 rounded-xl hover:bg-roseDeep transition-colors text-base">
-        <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
-        נסו את גילי בלייב בוואטסאפ
+      <a href="https://maibarzilay.app.n8n.cloud/webhook/gili-il-demo-chat/chat" class="demo-cta whatsapp-cta inline-flex items-center justify-center gap-2 bg-rose text-ink font-semibold px-8 py-4 rounded-xl hover:bg-roseDeep transition-colors text-base" target="_blank" rel="noopener noreferrer" title="הדמו נפתח בדפדפן בלשונית חדשה">
+        <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i>
+        נסי לקבוע תור עם גילי
       </a>
-      <a href="#" class="contact-cta whatsapp-cta inline-flex items-center justify-center gap-2 text-ink font-semibold bg-canvas border border-line px-8 py-4 rounded-xl hover:bg-roseSoft transition-colors text-base">
+      <a href="https://wa.me/436604088773?text=%D7%94%D7%99%D7%99%20%D7%92%D7%99%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%90%D7%99%D7%9D%20%D7%90%D7%AA%20%D7%92%D7%99%D7%9C%D7%99%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." class="contact-cta whatsapp-cta inline-flex items-center justify-center gap-2 text-ink font-semibold bg-canvas border border-line px-8 py-4 rounded-xl hover:bg-roseSoft transition-colors text-base" target="_blank" rel="noopener noreferrer">
         <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
-        כתבו לנו בוואטסאפ ונתאים לעסק שלך
+        בואי נתאים את גילי לעסק שלך
       </a>
     </div>
     <p class="text-sm text-muted">בלי כרטיס אשראי · בלי התחייבות</p>
@@ -1277,7 +1016,7 @@
   </div>
 </footer>
 
-<a href="#" class="contact-cta whatsapp-cta wa-float" aria-label="כתבו לנו בוואטסאפ ונתאים לעסק שלך">
+<a href="https://wa.me/436604088773?text=%D7%94%D7%99%D7%99%20%D7%92%D7%99%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%90%D7%99%D7%9D%20%D7%90%D7%AA%20%D7%92%D7%99%D7%9C%D7%99%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." class="contact-cta whatsapp-cta wa-float" aria-label="בואי נתאים את גילי לעסק שלך" target="_blank" rel="noopener noreferrer">
   <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
 </a>
 
@@ -1352,27 +1091,6 @@
 <script src="/tracking-config.js"></script>
 <script src="/privacy.js"></script>
 <script>
-  // ─── EDITABLE: live demo URL ───
-  // Swap this single line to an Israeli https://wa.me/972... link once the
-  // Israeli WhatsApp number is connected.
-  const DEMO_URL = "https://maibarzilay.app.n8n.cloud/webhook/gili-il-demo-chat/chat";
-
-  // ─── EDITABLE: contact WhatsApp URL ───
-  // Until the Israeli +972 number is connected, this defaults to the same
-  // live demo placeholder. Swap this single line to https://wa.me/972...
-  const CONTACT_WHATSAPP_URL = DEMO_URL;
-
-  document.querySelectorAll('.demo-cta, #nav-cta, #nav-cta-mobile').forEach(el => {
-    el.href = DEMO_URL;
-    el.target = "_blank";
-    el.rel = "noopener noreferrer";
-  });
-  document.querySelectorAll('.contact-cta').forEach(el => {
-    el.href = CONTACT_WHATSAPP_URL;
-    el.target = "_blank";
-    el.rel = "noopener noreferrer";
-  });
-
   document.querySelectorAll('[data-lang-link]').forEach(el => {
     el.addEventListener('click', () => {
       localStorage.setItem('lang-choice', '1');
@@ -1473,90 +1191,31 @@
     });
   });
 
-  const SCENARIOS = [0.20, 0.30, 0.40, 0.50];
-  const PEOPLE_ICONS = 10;
-
-  const clientsInput = document.getElementById('calc-clients');
-  const priceInput   = document.getElementById('calc-price');
-  const scenarioGrid = document.getElementById('scenario-grid');
-
+  const appointmentsInput = document.getElementById('calc-appointments');
+  const priceInput = document.getElementById('calc-price');
   const shekel = new Intl.NumberFormat('he-IL', {
-    style: 'currency', currency: 'ILS',
-    minimumFractionDigits: 0, maximumFractionDigits: 0
+    style: 'currency', currency: 'ILS', minimumFractionDigits: 0, maximumFractionDigits: 2
   });
 
-  function personSvg(on) {
-    return `<svg viewBox="0 0 24 24" fill="currentColor" class="${on ? 'person-on' : 'person-off'}">
-      <circle cx="12" cy="6.5" r="4.2"/>
-      <path d="M3.6 21v-1.2A6.4 6.4 0 0 1 10 13.4h4a6.4 6.4 0 0 1 6.4 6.4V21z"/></svg>`;
-  }
-
-  function clampNumber(input, max) {
-    const raw = parseFloat(input.value);
-    if (!isFinite(raw) || raw < 0) return 0;
-    return Math.min(raw, max);
-  }
-
-  function renderScenarios() {
-    const clients = clampNumber(clientsInput, 10000);
-    const price   = clampNumber(priceInput, 10000);
-
-    scenarioGrid.innerHTML = SCENARIOS.map(rate => {
-      const revenue = clients * rate * price;
-      const filled  = Math.round(rate * PEOPLE_ICONS);
-      const people  = Array.from({ length: PEOPLE_ICONS }, (_, i) => personSvg(i < filled)).join('');
-
-      return `
-        <div class="scenario-card">
-          <div class="scenario-rate">${Math.round(rate * 100)}% חוזרות</div>
-          <div class="people-row">${people}</div>
-          <div class="scenario-value">${shekel.format(revenue)}</div>
-          <div class="scenario-unit">לחודש</div>
-        </div>`;
-    }).join('');
-  }
-
-  if (clientsInput && priceInput && scenarioGrid) {
-    renderScenarios();
-    clientsInput.addEventListener('input', renderScenarios);
-    priceInput.addEventListener('input', renderScenarios);
-  }
-
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (prefersReducedMotion) {
-    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
-  } else {
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-  }
-
-  function animateChat(chatId, delay = 300) {
-    if (prefersReducedMotion) {
-      document.querySelectorAll(`#${chatId} .wa-msg`).forEach(m => m.classList.add('show'));
+  function renderScenario() {
+    if (!appointmentsInput.validity.valid || !priceInput.validity.valid ||
+        appointmentsInput.value === '' || priceInput.value === '') {
+      document.getElementById('scenario-error').hidden = false;
+      document.getElementById('scenario-total').textContent = '—';
+      document.getElementById('scenario-equation').textContent = '';
       return;
     }
-    document.querySelectorAll(`#${chatId} .wa-msg`).forEach((msg, i) => {
-      setTimeout(() => msg.classList.add('show'), delay + i * 650);
-    });
+    document.getElementById('scenario-error').hidden = true;
+    const appointments = Number(appointmentsInput.value);
+    const price = Number(priceInput.value);
+    const revenue = appointments * price;
+    document.getElementById('scenario-total').textContent = shekel.format(revenue);
+    document.getElementById('scenario-equation').textContent =
+      `${appointments} × ₪${price.toLocaleString('en-IL')} = ₪${revenue.toLocaleString('en-IL', { maximumFractionDigits: 2 })}`;
   }
-
-  const phone1Observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      phone1Observer.unobserve(entry.target);
-      animateChat('chat1', 250);
-    });
-  }, { threshold: 0.25 });
-  const phone1 = document.getElementById('phone1');
-  if (phone1) phone1Observer.observe(phone1);
+  appointmentsInput.addEventListener('input', renderScenario);
+  priceInput.addEventListener('input', renderScenario);
+  renderScenario();
 </script>
 
 </body>
