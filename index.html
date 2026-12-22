@@ -17,6 +17,7 @@
   <link rel="alternate" hreflang="en" href="https://gili.live/en/" />
   <link rel="alternate" hreflang="es" href="https://gili.live/es/" />
   <link rel="alternate" hreflang="pl" href="https://gili.live/pl/" />
+  <link rel="alternate" hreflang="he" href="https://gili.live/he/" />
   <link rel="stylesheet" href="/privacy.css" />
 
   <!-- Google Fonts -->
@@ -378,7 +379,7 @@
 
     /* ─── Mobile menu ─── */
     #mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
-    #mobile-menu.open { max-height: 460px; }
+    #mobile-menu.open { max-height: 520px; }
 
     /* ─── Language dropdown (nav) ─── */
     .lang-dropdown { position: relative; }
@@ -456,6 +457,7 @@
             <a href="/en/" class="lang-dropdown-item" role="menuitem" data-lang-link aria-label="Switch to English"><span aria-hidden="true">🇬🇧</span> EN</a>
             <a href="/es/" class="lang-dropdown-item" role="menuitem" data-lang-link aria-label="Cambiar a español"><span aria-hidden="true">🇪🇸</span> ES</a>
             <a href="/pl/" class="lang-dropdown-item" role="menuitem" data-lang-link aria-label="Przełącz na polski"><span aria-hidden="true">🇵🇱</span> PL</a>
+            <a href="/he/" class="lang-dropdown-item" role="menuitem" data-lang-link aria-label="החלפה לעברית"><span aria-hidden="true">🇮🇱</span> HE</a>
           </div>
         </div>
       </nav>
@@ -492,6 +494,7 @@
             <a href="/en/" class="lang-dropdown-item mobile-nav-link" role="menuitem" data-lang-link aria-label="Switch to English"><span aria-hidden="true">🇬🇧</span> EN</a>
             <a href="/es/" class="lang-dropdown-item mobile-nav-link" role="menuitem" data-lang-link aria-label="Cambiar a español"><span aria-hidden="true">🇪🇸</span> ES</a>
             <a href="/pl/" class="lang-dropdown-item mobile-nav-link" role="menuitem" data-lang-link aria-label="Przełącz na polski"><span aria-hidden="true">🇵🇱</span> PL</a>
+            <a href="/he/" class="lang-dropdown-item mobile-nav-link" role="menuitem" data-lang-link aria-label="החלפה לעברית"><span aria-hidden="true">🇮🇱</span> HE</a>
           </div>
         </div>
       </nav>
@@ -1226,7 +1229,7 @@
 </div>
 
 <!-- Language choice — shown once on first visit to the German root page -->
-<div id="lang-modal" class="privacy-overlay privacy-hidden" data-modal-lock="true" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Sprache wählen · Choisir la langue · Choose language · Elegir idioma · Wybierz język">
+<div id="lang-modal" class="privacy-overlay privacy-hidden" data-modal-lock="true" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Sprache wählen · Choisir la langue · Choose language · Elegir idioma · Wybierz język · בחירת שפה">
   <div class="privacy-dialog">
     <div class="privacy-dialog-inner">
       <div class="privacy-actions">
@@ -1235,6 +1238,7 @@
         <button type="button" class="privacy-btn privacy-btn-primary" data-lang-choice="en"><span aria-hidden="true">🇬🇧</span> EN</button>
         <button type="button" class="privacy-btn privacy-btn-primary" data-lang-choice="es"><span aria-hidden="true">🇪🇸</span> ES</button>
         <button type="button" class="privacy-btn privacy-btn-primary" data-lang-choice="pl"><span aria-hidden="true">🇵🇱</span> PL</button>
+        <button type="button" class="privacy-btn privacy-btn-primary" data-lang-choice="he"><span aria-hidden="true">🇮🇱</span> HE</button>
       </div>
     </div>
   </div>
@@ -1281,6 +1285,7 @@
       if (el.dataset.langChoice === 'en') { location.href = '/en/' + query; return; }
       if (el.dataset.langChoice === 'es') { location.href = '/es/' + query; return; }
       if (el.dataset.langChoice === 'pl') { location.href = '/pl/' + query; return; }
+      if (el.dataset.langChoice === 'he') { location.href = '/he/' + query; return; }
       hideLangModal();
     });
   });
