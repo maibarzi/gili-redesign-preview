@@ -87,11 +87,11 @@
       .reveal { opacity: 1; transform: none; transition: none; }
     }
 
-    .hero-media { position: relative; isolation: isolate; overflow: hidden; }
-    .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: -2; }
-    .hero-scrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(253,250,247,.35), rgba(253,250,247,.94) 34%, rgba(253,250,247,.95) 65%, rgba(253,250,247,.08) 80%); }
-    .hero-layout { display: grid; grid-template-columns: 23% 49% 28%; align-items: center; max-width: 1600px; margin: auto; min-height: 650px; padding: 48px 32px; }
-    .hero-copy { grid-column: 2; grid-row: 1; padding: 0 24px; min-width: 0; }
+    .hero-media { position: relative; isolation: isolate; min-height: 640px; display: flex; align-items: center; padding: 48px 0; }
+    .hero-visual { position: absolute; inset: 0; z-index: -1; }
+    .hero-img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .hero-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 20%, #fdfaf7e8 34%, #fdfaf7ed 65%, transparent 80%); }
+    .hero-copy { width: 49%; margin-right: 23%; padding: 0 24px; min-width: 0; }
     .hero-label { display: inline-block; font-size: 14px; background: #f5dce0; border: 1px solid #E8A0A8; border-radius: 999px; padding: 6px 14px; margin-bottom: 20px; }
     .hero-line { font-size: clamp(32px, 3.4vw, 52px); font-weight: 500; line-height: 1.25; letter-spacing: -.012em; text-wrap: balance; }
     .hero-wa { white-space: nowrap; display: inline-flex; align-items: center; gap: .22em; }
@@ -102,36 +102,66 @@
     .hero-primary { background: #E8A0A8; }
     .hero-primary:hover { background: #DE9099; }
     .hero-secondary { border: 1px solid #d5c7be; background: #FDFAF7; }
-    .hero-features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding: 0; list-style: none; margin: 22px 0 12px; font-size: 14px; line-height: 1.5; }
-    .hero-features li::before { content: '✓'; color: #2E7D64; margin-inline-end: 5px; }
+    .hero-features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 18px 0; list-style: none; margin: 22px 0 12px; border-block: 1px solid #ddcfc4; font-size: 14px; line-height: 1.5; }
+    .hero-features li { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding-inline: 12px; }
+    .hero-features li + li { border-inline-start: 1px solid #ddcfc4; }
+    .hero-features li:first-child { padding-inline-start: 0; }
+    .feature-icon { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #f5e5e6; color: #94616a; flex-shrink: 0; }
+    .feature-icon svg { width: 18px; height: 18px; stroke-width: 1.6; }
     .hero-note { font-size: 14px; color: #6F655E; line-height: 1.6; margin-top: 8px; }
-    .hero-phone { grid-column: 3; grid-row: 1; width: 100%; max-width: 320px; margin: auto; text-align: center; }
-    .phone-shell { background: #302722; padding: 8px; border-radius: 38px; box-shadow: 0 12px 30px #30272225; }
-    .phone-top { display: flex; justify-content: space-between; padding: 9px 18px 12px; color: #fff; font-size: 14px; direction: ltr; }
-    .hero-phone .wa-header-text p { font-size: 14px; }
-    .hero-phone .wa-screen { border-radius: 16px; box-shadow: none; }
-    .hero-phone .wa-body { padding: 18px 12px 28px; gap: 10px; min-height: 320px; }
-    .hero-phone .wa-bubble { font-size: 16px; max-width: 90%; padding: 9px 11px; }
-    .message-speaker { display: block; font-size: 14px; color: #59715e; margin-bottom: 3px; }
-    .phone-compose { display: flex; justify-content: space-between; background: #fafafa; padding: 12px 16px; color: #6F655E; font-size: 14px; }
-    .phone-home { width: 35%; height: 4px; background: #ddd; border-radius: 4px; margin: 12px auto 5px; }
+    .hero-phone { position: absolute; width: min(25%, 270px); left: 3%; top: 50%; transform: translateY(-50%); margin: 0; text-align: center; }
+    .phone-shell { position: relative; background: #f7f7f7; border: 5px solid #292725; outline: 1px solid #b9b1aa; padding: 0 3px 4px; border-radius: 36px; box-shadow: 0 14px 32px #30272240; overflow: hidden; }
+    .phone-top { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 12px 14px 10px; color: #242323; font-size: 12px; direction: ltr; height: 40px; }
+    .phone-island { position: absolute; left: 50%; top: 9px; transform: translateX(-50%); width: 72px; height: 21px; background: #171717; border-radius: 20px; }
+    .phone-status { display: flex; gap: 3px; }
+    .phone-status svg { width: 14px; height: 14px; }
+    .hero-phone .wa-header { padding: 8px; }
+    .hero-phone .wa-header-text p { font-size: 12px; }
+    .hero-phone .wa-screen { border-radius: 0 0 22px 22px; box-shadow: none; }
+    .hero-phone .wa-body { padding: 14px 10px 18px; gap: 7px; min-height: 340px; }
+    .hero-phone .wa-bubble { font-size: 15px; max-width: 94%; padding: 8px 10px; line-height: 1.45; }
+    .message-speaker { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .phone-compose { display: flex; justify-content: space-between; background: #fafafa; padding: 10px 14px; color: #6F655E; font-size: 14px; }
+    .phone-home { width: 35%; height: 4px; background: #242323; border-radius: 4px; margin: 8px auto 2px; }
     a:focus-visible, button:focus-visible { outline: 3px solid #2E7D64; outline-offset: 4px; }
     @media (max-width: 1099px) and (min-width: 768px) {
-      .hero-layout { grid-template-columns: 12% 53% 35%; padding: 36px 20px; }
-      .hero-copy { padding: 0 18px; }
-      .hero-scrim { background: linear-gradient(90deg, #fdfaf766, #fdfaf7ed 35%, #fdfaf7ed 75%, #fdfaf766); }
+      .hero-copy { width: 56%; margin-right: 11%; padding: 0 18px; }
+      .hero-phone { width: min(30%, 270px); left: 2%; }
+      .hero-scrim { background: linear-gradient(90deg, transparent 24%, #fdfaf7ed 35%, #fdfaf7ed 75%, #fdfaf766); }
     }
     @media (max-width: 767px) {
-      .hero-layout { display: flex; flex-direction: column; min-height: auto; padding: 32px 20px 28px; gap: 26px; }
-      .hero-copy { padding: 0; width: 100%; }
-      .hero-img { object-position: 76% bottom; }
-      .hero-scrim { background: linear-gradient(#FDFAF7 0%, #fdfaf7f5 45%, #fdfaf788 100%); }
+      .hero-media { display: block; min-height: auto; padding: 0; }
+      .hero-visual { position: relative; z-index: auto; height: 420px; overflow: hidden; }
+      .hero-img { position: absolute; inset: 0; object-position: 90% center; }
+      .hero-scrim { display: none; }
+      .hero-phone { width: 200px; max-width: 58%; left: 12px; }
+      .phone-shell { border-width: 4px; border-radius: 28px; padding-inline: 2px; }
+      .phone-top { padding-inline: 10px; }
+      .phone-island { width: 58px; height: 18px; top: 10px; }
+      .phone-status svg { width: 12px; height: 12px; }
+      .hero-phone .wa-avatar { width: 26px; height: 26px; }
+      .hero-phone .wa-header { gap: 6px; }
+      .hero-phone .wa-header-text h3 { font-size: 13px; }
+      .hero-phone .wa-body { padding: 12px 8px; gap: 4px; min-height: 0; }
+      .hero-phone .wa-bubble { font-size: 14px; padding: 6px 8px; line-height: 1.4; }
+      .phone-compose { padding: 8px 12px; }
+      .hero-copy { margin: 0; padding: 26px 20px 30px; width: 100%; }
       .hero-line { font-size: 34px; }
       .hero-lead { font-size: 23px; margin-top: 12px; }
       .hero-card-cta { margin-top: 22px; }
       .hero-card-cta a { width: 100%; }
-      .hero-features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 18px; margin-top: 18px; }
-      .hero-phone { max-width: 320px; }
+      .hero-features { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; margin-top: 22px; }
+      .hero-features li { flex-direction: row; align-items: center; gap: 9px; padding: 14px 10px; }
+      .hero-features li:nth-child(odd) { padding-inline-start: 0; border-inline-start: 0; }
+      .hero-features li:nth-child(n+3) { border-top: 1px solid #ddcfc4; }
+      .feature-icon { width: 28px; height: 28px; }
+      .feature-icon svg { width: 16px; height: 16px; }
+    }
+    @media (max-width: 359px) {
+      .hero-visual { height: 420px; }
+      .hero-phone { left: 10px; max-width: 60%; }
+      .hero-copy { padding-inline: 16px; }
+      .hero-features li { gap: 7px; padding-inline-end: 6px; }
     }
 
     .wa-green { color: #25D366; }
@@ -483,31 +513,12 @@
 
 <section id="hero" class="bg-canvas">
   <div class="hero-media">
-    <img src="/assets/hero-salon.jpg" alt="" aria-hidden="true" class="hero-img" />
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <div class="hero-layout">
-      <div class="hero-copy">
-        <p class="hero-label">לסלונים וקליניקות</p>
-        <h1 class="hero-line">
-          גילי מנהלת לך את <span class="hero-wa">הוואטסאפ<svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg></span>
-        </h1>
-        <p class="hero-lead">והלקוחות חוזרות</p>
-        <div class="cta-row hero-card-cta">
-          <a href="https://maibarzilay.app.n8n.cloud/webhook/gili-il-demo-chat/chat" class="demo-cta hero-primary" target="_blank" rel="noopener noreferrer" title="הדמו נפתח בדפדפן בלשונית חדשה">נסי לקבוע תור עם גילי</a>
-          <a href="https://wa.me/436604088773?text=%D7%94%D7%99%D7%99%20%D7%92%D7%99%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%90%D7%99%D7%9D%20%D7%90%D7%AA%20%D7%92%D7%99%D7%9C%D7%99%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." class="contact-cta hero-secondary" target="_blank" rel="noopener noreferrer">בואי נתאים את גילי לעסק שלך</a>
-        </div>
-        <ul class="hero-features" aria-label="היכולות של גילי">
-          <li>מענה ללקוחות <bdi>24/7</bdi></li>
-          <li>קביעה ושינוי תורים ביומן</li>
-          <li>תזכורות לפני הטיפול</li>
-          <li>הזמנה אוטומטית לחזור</li>
-        </ul>
-        <p class="hero-note">הדמו נפתח בדפדפן · התאמה לעסק בשיחת וואטסאפ</p>
-        <p class="hero-note">תזכורות והזמנות לחזור כלולות במסלול <bdi>Pro</bdi>.</p>
-      </div>
+    <div class="hero-visual">
+      <img src="/assets/hero-salon.jpg" alt="" aria-hidden="true" class="hero-img" />
+      <div class="hero-scrim" aria-hidden="true"></div>
       <figure class="hero-phone">
         <div class="phone-shell">
-          <div class="phone-top" aria-hidden="true"><span>9:41</span><span>● ● ●</span></div>
+          <div class="phone-top" aria-hidden="true"><span>9:41</span><span class="phone-island"></span><span class="phone-status"><i data-lucide="signal"></i><i data-lucide="battery-full"></i></span></div>
           <div class="wa-screen">
             <div class="wa-header"><div class="wa-avatar">ג</div><div class="wa-header-text"><h3>גילי · סטודיו מיה</h3><p>דוגמה לשיחה</p></div></div>
             <div class="wa-body">
@@ -520,9 +531,28 @@
           </div>
           <div class="phone-home" aria-hidden="true"></div>
         </div>
-        <figcaption class="hero-note">כך יכולה להיראות קביעת תור עם גילי</figcaption>
+        <figcaption class="sr-only">כך יכולה להיראות קביעת תור עם גילי</figcaption>
       </figure>
     </div>
+    <div class="hero-copy">
+        <p class="hero-label">לסלונים וקליניקות</p>
+        <h1 class="hero-line">
+          גילי מנהלת לך את <span class="hero-wa">הוואטסאפ<svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg></span>
+        </h1>
+        <p class="hero-lead">והלקוחות חוזרות</p>
+        <div class="cta-row hero-card-cta">
+          <a href="https://maibarzilay.app.n8n.cloud/webhook/gili-il-demo-chat/chat" class="demo-cta hero-primary" target="_blank" rel="noopener noreferrer" title="הדמו נפתח בדפדפן בלשונית חדשה">נסי לקבוע תור עם גילי</a>
+          <a href="https://wa.me/436604088773?text=%D7%94%D7%99%D7%99%20%D7%92%D7%99%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%90%D7%99%D7%9D%20%D7%90%D7%AA%20%D7%92%D7%99%D7%9C%D7%99%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." class="contact-cta hero-secondary" target="_blank" rel="noopener noreferrer">בואי נתאים את גילי לעסק שלך</a>
+        </div>
+        <ul class="hero-features" aria-label="היכולות של גילי">
+          <li><span class="feature-icon" aria-hidden="true"><i data-lucide="message-circle"></i></span><span>מענה ללקוחות <bdi>24/7</bdi></span></li>
+          <li><span class="feature-icon" aria-hidden="true"><i data-lucide="calendar-days"></i></span><span>קביעה ושינוי תורים ביומן</span></li>
+          <li><span class="feature-icon" aria-hidden="true"><i data-lucide="bell"></i></span><span>תזכורות לפני הטיפול</span></li>
+          <li><span class="feature-icon" aria-hidden="true"><i data-lucide="heart-handshake"></i></span><span>הזמנה אוטומטית לחזור</span></li>
+        </ul>
+        <p class="hero-note">הדמו נפתח בדפדפן · התאמה לעסק בשיחת וואטסאפ</p>
+        <p class="hero-note">תזכורות והזמנות לחזור כלולות במסלול <bdi>Pro</bdi>.</p>
+      </div>
   </div>
 </section>
 
