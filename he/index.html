@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>גילי – בוט וואטסאפ שקובע תורים ודואגת שהלקוחות יחזרו</title>
+  <title>גילי – מנהלת לך את התורים והלקוחות בוואטסאפ</title>
   <meta name="description" content="גילי עונה בוואטסאפ 24/7, קובעת תורים ודואגת שהלקוחות יחזרו — כדי שלא תאבדו כסף על הודעות שפוספסו ומעקב שנשכח." />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="גילי – בוט וואטסאפ שקובע תורים ודואגת שהלקוחות יחזרו" />
+  <meta property="og:title" content="גילי – מנהלת לך את התורים והלקוחות בוואטסאפ" />
   <meta property="og:description" content="עוזרת וואטסאפ לסלונים, סטודיואים וקליניקות בישראל. קביעת תורים 24/7 ושימור לקוחות באופן אוטומטי." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://gili.live/he/" />
@@ -23,12 +23,11 @@
   <link rel="alternate" hreflang="he" href="https://gili.live/he/" />
   <link rel="stylesheet" href="/privacy.css" />
 
-  <!-- Google Fonts: Assistant is the current Hebrew page face until licensed
-       Narkis Block files are added. Rubik stays on WhatsApp mockups.
+  <!-- Google Fonts: Rubik for Hebrew page text and WhatsApp mockups.
        DM Serif Display stays on the Gili. wordmark. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500&amp;family=DM+Serif+Display&amp;family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Rubik:wght@400;500&amp;display=swap" rel="stylesheet" />
 
   <!-- Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -49,8 +48,8 @@
             line:     '#EFE7E1',
           },
           fontFamily: {
-            serif: ['Assistant', 'system-ui', 'sans-serif'],
-            sans:  ['Assistant', 'system-ui', 'sans-serif'],
+            serif: ['Rubik', 'system-ui', 'sans-serif'],
+            sans:  ['Rubik', 'system-ui', 'sans-serif'],
           },
         }
       }
@@ -60,28 +59,8 @@
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 
   <style>
-    /*
-      Licensed Narkis Block files are not in this repository yet.
-      When the licensed woff2 files are added, uncomment the two @font-face
-      rules and point --he-font at 'Narkis Block'. Do not use local() copies.
-
-    @font-face {
-      font-family: 'Narkis Block';
-      src: url('/assets/fonts/narkis-block-regular.woff2') format('woff2');
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Narkis Block';
-      src: url('/assets/fonts/narkis-block-medium.woff2') format('woff2');
-      font-weight: 500;
-      font-style: normal;
-      font-display: swap;
-    }
-    */
     :root {
-      --he-font: 'Assistant', system-ui, sans-serif;
+      --he-font: 'Rubik', system-ui, sans-serif;
       --he-ink: #302722;
       --he-muted: #6F655E;
     }
@@ -182,7 +161,7 @@
     }
     .hero-label {
       display: inline-block;
-      font-size: 13px; font-weight: 500;
+      font-size: 14px; font-weight: 500;
       letter-spacing: 0.01em;
       color: var(--he-ink);
       background: rgba(232,160,168,0.32);
@@ -190,7 +169,7 @@
       border-radius: 999px; padding: 5px 13px;
       margin-bottom: 14px;
     }
-    @media (min-width: 768px) { .hero-label { font-size: 13px; padding: 6px 16px; margin-bottom: 20px; } }
+    @media (min-width: 768px) { .hero-label { font-size: 14px; padding: 6px 16px; margin-bottom: 20px; } }
 
     h1, h2, h3, .hero-line, .font-serif, .price-amount, .scenario-value, .privacy-dialog h2 {
       font-family: var(--he-font);
@@ -204,7 +183,7 @@
     .hero-line {
       font-family: var(--he-font);
       font-weight: 500;
-      font-size: clamp(32px, 4.2vw, 60px);
+      font-size: clamp(30px, 3.9vw, 56px);
       line-height: 1.28;
       letter-spacing: -0.012em;
       color: var(--he-ink);
@@ -255,11 +234,11 @@
     }
     .hero-card-cta { margin-top: 28px; }
     @media (min-width: 768px) and (max-width: 1099px) {
-      .hero-line { font-size: 42px; }
+      .hero-line { font-size: 40px; }
       .hero-lead { font-size: 19px; }
     }
     @media (max-width: 767px) {
-      .hero-line { font-size: 32px; line-height: 1.28; }
+      .hero-line { font-size: 30px; line-height: 1.28; }
       .hero-lead { font-size: 19px; margin-top: 16px; }
       .hero-bullets { margin-top: 18px; }
       .hero-bullets li { font-size: 17px; line-height: 1.6; }
@@ -390,7 +369,7 @@
     @keyframes msgIn { to { opacity: 1; transform: none; } }
 
     .wa-caption {
-      text-align: center; font-size: 13px; color: #8A8580;
+      text-align: center; font-size: 14px; color: #8A8580;
       margin-top: 14px;
     }
 
@@ -398,7 +377,7 @@
       width: 30px; height: 30px; border-radius: 50%;
       background: #E7F4EF; color: #2E7D64;
       display: flex; align-items: center; justify-content: center;
-      font-weight: 500; font-size: 13px; flex-shrink: 0;
+      font-weight: 500; font-size: 14px; flex-shrink: 0;
     }
 
     .calc-panel {
@@ -426,7 +405,7 @@
       border-radius: 14px; padding: 18px 14px; text-align: center;
     }
     .scenario-rate {
-      font-size: 13px; font-weight: 500;
+      font-size: 14px; font-weight: 500;
       color: #2E7D64; margin-bottom: 12px;
     }
     .people-row {
@@ -437,7 +416,7 @@
     .person-on  { color: #8FCFB8; }
     .person-off { color: #C3D6CD; opacity: 0.55; }
     .scenario-value { font-family: var(--he-font); font-weight: 500; font-size: 24px; line-height: 1.1; color: #2E7D64; }
-    .scenario-unit { font-size: 12px; color: #8A8580; margin-top: 5px; }
+    .scenario-unit { font-size: 14px; color: #8A8580; margin-top: 5px; }
 
     .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
     .faq-answer.open { max-height: 480px; }
@@ -493,20 +472,20 @@
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     .owner-board-head h3 { margin: 0; font-size: 15px; font-weight: 500; color: var(--he-ink); }
-    .owner-board-head p { margin: 0; font-size: 13px; color: #8A8580; }
+    .owner-board-head p { margin: 0; font-size: 14px; color: #8A8580; }
     .owner-slot {
       display: flex; align-items: center; gap: 12px;
       padding: 12px 16px; border-bottom: 1px solid #EFE7E1;
     }
     .owner-slot:last-child { border-bottom: 0; }
     .owner-time {
-      width: 52px; flex-shrink: 0; font-size: 13px; font-weight: 500; color: #2E7D64;
+      width: 56px; flex-shrink: 0; font-size: 14px; font-weight: 500; color: #2E7D64;
     }
     .owner-info { flex: 1; min-width: 0; }
     .owner-info strong { display: block; font-size: 14px; color: var(--he-ink); font-weight: 500; }
-    .owner-info span { display: block; font-size: 13px; color: #8A8580; }
+    .owner-info span { display: block; font-size: 14px; color: #8A8580; }
     .owner-pill {
-      margin-inline-start: auto; font-size: 12px; font-weight: 500;
+      margin-inline-start: auto; font-size: 14px; font-weight: 500;
       color: #2E7D64; background: #E7F4EF; border-radius: 999px; padding: 3px 9px;
       white-space: nowrap; flex-shrink: 0;
     }
@@ -667,9 +646,9 @@
       <div class="hero-band-inner">
         <p class="hero-label">לסלונים וקליניקות</p>
         <h1 class="hero-line">
-          גילי היא לא בוט לוואטסאפ
+          גילי מנהלת לך את התורים והלקוחות בוואטסאפ
         </h1>
-        <p class="hero-lead">כן, גילי עונה ללקוחות וקובעת תורים בוואטסאפ, וגם מנהלת לך את הלקוחות דרך הוואטסאפ!</p>
+        <p class="hero-lead">עונה בכל שעה, קובעת תורים ביומן, מזמינה לקוחות לביקור הבא ומבקשת עבורך ביקורות בגוגל.</p>
         <ul class="hero-bullets">
           <li>שולחת ללקוחות הזמנה אישית לחזור לתור הבא</li>
           <li>מזמינה לקוחות מרוצות לדרג אותך בגוגל</li>
@@ -1138,7 +1117,7 @@
         <p class="text-sm font-semibold text-muted mb-3">מסלול מלא</p>
         <p class="price-amount mb-1"><span dir="ltr">₪250</span> <span class="text-lg font-medium text-muted">/ חודש</span></p>
         <h3 class="font-serif text-2xl md:text-3xl leading-tight text-ink mb-3 font-bold">בוט תקשורת ושימור לקוחות מלא</h3>
-        <p class="text-muted text-sm md:text-base leading-relaxed mb-7">כל מה שבמסלול התורים, ועוד החזרה יזומה של לקוחות קיימות.</p>
+        <p class="text-muted text-sm md:text-base leading-relaxed mb-7">כל מה שבמסלול התורים, ועוד שמירה על קשר אוטומטית עם לקוחות קיימות.</p>
         <ul class="space-y-3 mb-8">
           <li class="flex gap-3 text-ink text-sm md:text-base leading-relaxed"><i data-lucide="check" class="w-5 h-5 text-mintDeep flex-shrink-0 mt-0.5"></i><span>כל מה שבמסלול התורים</span></li>
           <li class="flex gap-3 text-ink text-sm md:text-base leading-relaxed"><i data-lucide="check" class="w-5 h-5 text-mintDeep flex-shrink-0 mt-0.5"></i><span>תזכורות אוטומטיות לתורים</span></li>
