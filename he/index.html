@@ -444,6 +444,30 @@
     .icon-flip { transform: scaleX(-1); }
 
     :focus-visible { outline: 2px solid #2E7D64; outline-offset: 3px; border-radius: 4px; }
+
+    /* Photo-led opening: editable conversation left, headline above the woman. */
+    .hero-media { display: block; padding: 0; min-height: 0; }
+    .hero-visual { position: relative; z-index: auto; height: clamp(540px, 49vw, 680px); overflow: hidden; }
+    .hero-img { position: absolute; inset: 0; object-position: center; }
+    .hero-scrim { display: block; background: linear-gradient(#fdfaf744, transparent 40%); }
+    .hero-visual .hero-line { position: absolute; top: 8%; right: 6%; width: 58%; max-width: 760px; text-align: right; }
+    .hero-phone { width: 270px; left: 6%; }
+    .hero-copy { width: 100%; max-width: 900px; margin: auto; padding: 28px 24px 36px; text-align: center; }
+    .hero-lead { margin: 0; font-size: 32px; font-weight: 400; }
+    .hero-lead strong { font-size: 1.4em; font-weight: 500; color: #a55063; }
+    .hero-card-cta { justify-content: center !important; }
+    .hero-features { text-align: right; }
+    @media (max-width: 767px) {
+      .hero-visual { height: 480px; }
+      .hero-img { object-position: right center; }
+      .hero-visual .hero-line { top: 24px; right: 16px; width: 44%; font-size: 27px; line-height: 1.3; }
+      .hero-wa { white-space: normal; }
+      .hero-wa .wa-icon { display: none; }
+      .hero-phone { width: 190px; max-width: 49%; left: 12px; top: 54%; }
+      .hero-copy { padding: 24px 20px 30px; }
+      .hero-lead { font-size: 27px; }
+      a#nav-cta-mobile.demo-cta { font-size: 14px; padding-inline: 9px; white-space: normal; }
+    }
   </style>
 </head>
 
@@ -477,10 +501,10 @@
       </nav>
 
       <!-- Browser demo; business WhatsApp links are separate. -->
-      <a href="https://maibarzilay.app.n8n.cloud/webhook/gili-il-demo-chat/chat" id="nav-cta" class="demo-cta whatsapp-cta hidden md:inline-flex items-center gap-2 bg-rose text-ink text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-roseDeep transition-colors" target="_blank" rel="noopener noreferrer" title="הדמו נפתח בדפדפן בלשונית חדשה"><span>נסי לקבוע תור עם גילי</span></a>
+      <a href="https://maibarzilay.app.n8n.cloud/webhook/gili-il-demo-chat/chat" id="nav-cta" class="demo-cta whatsapp-cta hidden md:inline-flex items-center gap-2 bg-rose text-ink text-sm font-semibold px-5 py-2.5 rounded-xl hover:bg-roseDeep transition-colors" target="_blank" rel="noopener noreferrer"><span>נסי לקבוע תור דמו עם גילי</span></a>
 
       <div class="flex md:hidden items-center gap-3">
-        <a href="https://maibarzilay.app.n8n.cloud/webhook/gili-il-demo-chat/chat" id="nav-cta-mobile" class="demo-cta whatsapp-cta inline-flex items-center gap-1.5 bg-rose text-ink text-xs font-semibold px-3 py-2 rounded-xl hover:bg-roseDeep transition-colors" target="_blank" rel="noopener noreferrer" title="הדמו נפתח בדפדפן בלשונית חדשה"><span>נסי לקבוע תור עם גילי</span></a>
+        <a href="https://maibarzilay.app.n8n.cloud/webhook/gili-il-demo-chat/chat" id="nav-cta-mobile" class="demo-cta whatsapp-cta inline-flex items-center gap-1.5 bg-rose text-ink text-xs font-semibold px-3 py-2 rounded-xl hover:bg-roseDeep transition-colors" target="_blank" rel="noopener noreferrer"><span>נסי לקבוע תור דמו עם גילי</span></a>
         <button id="menu-toggle" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="mobile-menu" class="p-1 text-ink">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
@@ -513,32 +537,17 @@
 
 <section id="hero" class="bg-canvas">
   <div class="hero-media">
-    <div class="hero-copy">
-        <p class="hero-label">לסלונים וקליניקות</p>
-        <h1 class="hero-line">
+    <div class="hero-visual">
+      <img src="/assets/hero-salon-small-character.png" alt="" aria-hidden="true" class="hero-img" />
+      <div class="hero-scrim" aria-hidden="true"></div>
+<h1 class="hero-line">
           גילי מנהלת לך את <span class="hero-wa">הוואטסאפ<svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg></span>
         </h1>
-        <p class="hero-lead">והלקוחות חוזרות</p>
-        <div class="cta-row hero-card-cta">
-          <a href="https://maibarzilay.app.n8n.cloud/webhook/gili-il-demo-chat/chat" class="demo-cta hero-primary" target="_blank" rel="noopener noreferrer" title="הדמו נפתח בדפדפן בלשונית חדשה">נסי לקבוע תור עם גילי</a>
-          <a href="https://wa.me/436604088773?text=%D7%94%D7%99%D7%99%20%D7%92%D7%99%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%90%D7%99%D7%9D%20%D7%90%D7%AA%20%D7%92%D7%99%D7%9C%D7%99%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." class="contact-cta hero-secondary" target="_blank" rel="noopener noreferrer">בואי נתאים את גילי לעסק שלך</a>
-        </div>
-        <ul class="hero-features" aria-label="היכולות של גילי">
-          <li><span class="feature-icon" aria-hidden="true"><i data-lucide="message-circle"></i></span><span>מענה ללקוחות <bdi>24/7</bdi></span></li>
-          <li><span class="feature-icon" aria-hidden="true"><i data-lucide="calendar-days"></i></span><span>קביעה ושינוי תורים ביומן</span></li>
-          <li><span class="feature-icon" aria-hidden="true"><i data-lucide="bell"></i></span><span>תזכורות לפני הטיפול</span></li>
-          <li><span class="feature-icon" aria-hidden="true"><i data-lucide="heart-handshake"></i></span><span>הזמנה אוטומטית לחזור</span></li>
-        </ul>
-        <p class="hero-note">דמו בדפדפן · ללא הרשמה</p>
-      </div>
-    <div class="hero-visual">
-      <img src="/assets/hero-salon.jpg" alt="" aria-hidden="true" class="hero-img" />
-      <div class="hero-scrim" aria-hidden="true"></div>
       <figure class="hero-phone">
         <div class="phone-shell">
           <div class="phone-top" aria-hidden="true"><span>9:41</span><span class="phone-island"></span><span class="phone-status"><i data-lucide="signal"></i><i data-lucide="battery-full"></i></span></div>
           <div class="wa-screen">
-            <div class="wa-header"><div class="wa-avatar">ג</div><div class="wa-header-text"><h3>גילי · סטודיו מיה</h3><p>דוגמה לשיחה</p></div></div>
+            <div class="wa-header"><div class="wa-avatar">מ</div><div class="wa-header-text"><h3>סטודיו מיה</h3></div></div>
             <div class="wa-body">
               <div class="wa-bubble out"><span class="message-speaker">לקוחה</span>היי, אפשר לקבוע תור לחמישי?</div>
               <div class="wa-bubble in"><span class="message-speaker">גילי</span>בשמחה, נוח לך ב־<bdi>10:00</bdi> או ב־<bdi>12:30</bdi>?</div>
@@ -553,6 +562,22 @@
       </figure>
     </div>
 
+    <div class="hero-copy">
+
+
+        <p class="hero-lead">והלקוחות <strong>חוזרות</strong></p>
+        <div class="cta-row hero-card-cta">
+          <a href="https://maibarzilay.app.n8n.cloud/webhook/gili-il-demo-chat/chat" class="demo-cta hero-primary" target="_blank" rel="noopener noreferrer">נסי לקבוע תור דמו עם גילי</a>
+          <a href="https://wa.me/436604088773?text=%D7%94%D7%99%D7%99%20%D7%92%D7%99%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%90%D7%99%D7%9D%20%D7%90%D7%AA%20%D7%92%D7%99%D7%9C%D7%99%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." class="contact-cta hero-secondary" target="_blank" rel="noopener noreferrer">הצטרפי לגילי עכשיו - חודשיים מתנה!</a>
+        </div>
+        <ul class="hero-features" aria-label="היכולות של גילי">
+          <li><span class="feature-icon" aria-hidden="true"><i data-lucide="message-circle"></i></span><span>מענה ללקוחות <bdi>24/7</bdi></span></li>
+          <li><span class="feature-icon" aria-hidden="true"><i data-lucide="calendar-days"></i></span><span>קביעה ושינוי תורים ביומן</span></li>
+          <li><span class="feature-icon" aria-hidden="true"><i data-lucide="bell"></i></span><span>תזכורות לפני הטיפול</span></li>
+          <li><span class="feature-icon" aria-hidden="true"><i data-lucide="heart-handshake"></i></span><span>הזמנה אוטומטית לחזור</span></li>
+        </ul>
+
+      </div>
   </div>
 </section>
 
@@ -779,13 +804,13 @@
     </div>
 
     <div class="mt-10 reveal cta-row" style="transition-delay:0.2s; justify-content:flex-start;">
-      <a href="https://maibarzilay.app.n8n.cloud/webhook/gili-il-demo-chat/chat" class="demo-cta whatsapp-cta inline-flex items-center justify-center gap-2 bg-rose text-ink font-semibold px-7 py-3.5 rounded-xl hover:bg-roseDeep transition-colors text-sm" target="_blank" rel="noopener noreferrer" title="הדמו נפתח בדפדפן בלשונית חדשה">
+      <a href="https://maibarzilay.app.n8n.cloud/webhook/gili-il-demo-chat/chat" class="demo-cta whatsapp-cta inline-flex items-center justify-center gap-2 bg-rose text-ink font-semibold px-7 py-3.5 rounded-xl hover:bg-roseDeep transition-colors text-sm" target="_blank" rel="noopener noreferrer">
         <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i>
-        נסי לקבוע תור עם גילי
+        נסי לקבוע תור דמו עם גילי
       </a>
       <a href="https://wa.me/436604088773?text=%D7%94%D7%99%D7%99%20%D7%92%D7%99%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%90%D7%99%D7%9D%20%D7%90%D7%AA%20%D7%92%D7%99%D7%9C%D7%99%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." class="contact-cta whatsapp-cta inline-flex items-center justify-center gap-2 text-ink font-semibold bg-canvas border border-line px-7 py-3.5 rounded-xl hover:bg-roseSoft transition-colors text-sm" target="_blank" rel="noopener noreferrer">
         <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
-        בואי נתאים את גילי לעסק שלך
+        הצטרפי לגילי עכשיו - חודשיים מתנה!
       </a>
     </div>
 
@@ -884,13 +909,13 @@
     </div>
 
     <div class="cta-row mt-10 reveal">
-      <a href="https://maibarzilay.app.n8n.cloud/webhook/gili-il-demo-chat/chat" class="demo-cta whatsapp-cta inline-flex items-center justify-center gap-2 bg-rose text-ink font-semibold px-7 py-3.5 rounded-xl hover:bg-roseDeep transition-colors text-sm" target="_blank" rel="noopener noreferrer" title="הדמו נפתח בדפדפן בלשונית חדשה">
+      <a href="https://maibarzilay.app.n8n.cloud/webhook/gili-il-demo-chat/chat" class="demo-cta whatsapp-cta inline-flex items-center justify-center gap-2 bg-rose text-ink font-semibold px-7 py-3.5 rounded-xl hover:bg-roseDeep transition-colors text-sm" target="_blank" rel="noopener noreferrer">
         <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i>
-        נסי לקבוע תור עם גילי
+        נסי לקבוע תור דמו עם גילי
       </a>
       <a href="https://wa.me/436604088773?text=%D7%94%D7%99%D7%99%20%D7%92%D7%99%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%90%D7%99%D7%9D%20%D7%90%D7%AA%20%D7%92%D7%99%D7%9C%D7%99%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." class="contact-cta whatsapp-cta inline-flex items-center justify-center gap-2 text-ink font-semibold bg-canvas border border-line px-7 py-3.5 rounded-xl hover:bg-roseSoft transition-colors text-sm" target="_blank" rel="noopener noreferrer">
         <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
-        בואי נתאים את גילי לעסק שלך
+        הצטרפי לגילי עכשיו - חודשיים מתנה!
       </a>
     </div>
   </div>
@@ -984,7 +1009,7 @@
           <i data-lucide="plus" class="faq-icon w-5 h-5 text-mintDeep flex-shrink-0"></i>
         </button>
         <div class="faq-answer">
-          <p class="text-muted text-sm leading-relaxed pb-6">גילי עונה בוואטסאפ, בשם העסק. את יכולה לנסות קודם את דמו סטודיו מיה בדפדפן ולראות איך זה מרגיש ללקוחה.</p>
+          <p class="text-muted text-sm leading-relaxed pb-6">גילי עונה בוואטסאפ, בשם העסק. את יכולה לנסות קודם את דמו סטודיו מיה ולראות איך זה מרגיש ללקוחה.</p>
         </div>
       </div>
 
@@ -1009,16 +1034,16 @@
       רוצה לראות את גילי עובדת עכשיו?
     </h2>
     <p class="text-muted text-base md:text-lg leading-relaxed mb-10">
-      נסי לקבוע תור בדמו של סטודיו מיה, שנפתח בדפדפן. בלי שיחת מכירה.
+      נסי לקבוע תור דמו עם גילי בסטודיו מיה.
     </p>
     <div class="cta-row mb-5">
-      <a href="https://maibarzilay.app.n8n.cloud/webhook/gili-il-demo-chat/chat" class="demo-cta whatsapp-cta inline-flex items-center justify-center gap-2 bg-rose text-ink font-semibold px-8 py-4 rounded-xl hover:bg-roseDeep transition-colors text-base" target="_blank" rel="noopener noreferrer" title="הדמו נפתח בדפדפן בלשונית חדשה">
+      <a href="https://maibarzilay.app.n8n.cloud/webhook/gili-il-demo-chat/chat" class="demo-cta whatsapp-cta inline-flex items-center justify-center gap-2 bg-rose text-ink font-semibold px-8 py-4 rounded-xl hover:bg-roseDeep transition-colors text-base" target="_blank" rel="noopener noreferrer">
         <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i>
-        נסי לקבוע תור עם גילי
+        נסי לקבוע תור דמו עם גילי
       </a>
       <a href="https://wa.me/436604088773?text=%D7%94%D7%99%D7%99%20%D7%92%D7%99%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%90%D7%99%D7%9D%20%D7%90%D7%AA%20%D7%92%D7%99%D7%9C%D7%99%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." class="contact-cta whatsapp-cta inline-flex items-center justify-center gap-2 text-ink font-semibold bg-canvas border border-line px-8 py-4 rounded-xl hover:bg-roseSoft transition-colors text-base" target="_blank" rel="noopener noreferrer">
         <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
-        בואי נתאים את גילי לעסק שלך
+        הצטרפי לגילי עכשיו - חודשיים מתנה!
       </a>
     </div>
     <p class="text-sm text-muted">בלי כרטיס אשראי · בלי התחייבות</p>
@@ -1046,7 +1071,7 @@
   </div>
 </footer>
 
-<a href="https://wa.me/436604088773?text=%D7%94%D7%99%D7%99%20%D7%92%D7%99%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%90%D7%99%D7%9D%20%D7%90%D7%AA%20%D7%92%D7%99%D7%9C%D7%99%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." class="contact-cta whatsapp-cta wa-float" aria-label="בואי נתאים את גילי לעסק שלך" target="_blank" rel="noopener noreferrer">
+<a href="https://wa.me/436604088773?text=%D7%94%D7%99%D7%99%20%D7%92%D7%99%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%90%D7%99%D7%9D%20%D7%90%D7%AA%20%D7%92%D7%99%D7%9C%D7%99%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." class="contact-cta whatsapp-cta wa-float" aria-label="הצטרפי לגילי עכשיו - חודשיים מתנה!" target="_blank" rel="noopener noreferrer">
   <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
 </a>
 
