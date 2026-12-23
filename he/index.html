@@ -93,7 +93,7 @@
     .hero-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 20%, #FDFAF7 29%, #FDFAF7 77%, #fdfaf733 84%); }
     .hero-copy { width: 49%; margin-right: 23%; padding: 0 24px; min-width: 0; }
     .hero-label { display: inline-block; font-size: 14px; background: #f5dce0; border: 1px solid #E8A0A8; border-radius: 999px; padding: 6px 14px; margin-bottom: 20px; }
-    .hero-line { font-size: clamp(32px, 3.4vw, 52px); font-weight: 500; line-height: 1.25; letter-spacing: -.012em; text-wrap: balance; }
+    .hero-line { font-size: clamp(32px, 3.4vw, 52px); font-weight: 500; line-height: 1.18; letter-spacing: -.012em; text-wrap: pretty; }
     .hero-wa {
       color: #1DB954;
       white-space: nowrap;
@@ -106,13 +106,9 @@
       padding: 0.04em 0.3em 0.08em;
       border-radius: 14px;
       box-shadow: 0 2px 14px rgba(48, 39, 34, 0.06);
+      margin-top: 0.1em;
     }
     .hero-wa .wa-icon { width: .82em; height: .82em; color: #25D366; }
-    .hero-wa-break { display: none; }
-    @media (min-width: 768px) {
-      .hero-wa-break { display: block; }
-      .hero-wa { margin-top: 0.14em; }
-    }
     .hero-lead { font-size: 34px; font-weight: 500; margin-top: 16px; }
     .hero-card-cta { margin-top: 26px; justify-content: flex-start !important; }
     .hero-primary, .hero-secondary { display: inline-flex; align-items: center; justify-content: center; padding: 14px 18px; border-radius: 12px; font-size: 15px; font-weight: 500; }
@@ -126,7 +122,7 @@
     .feature-icon { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #f5e5e6; color: #94616a; flex-shrink: 0; }
     .feature-icon svg { width: 18px; height: 18px; stroke-width: 1.6; }
     .hero-note { font-size: 14px; color: #6F655E; line-height: 1.6; margin-top: 8px; }
-    .hero-phone { position: absolute; width: min(25%, 270px); left: 3%; top: 50%; transform: translateY(-50%); margin: 0; text-align: center; }
+    .hero-phone { position: absolute; width: min(25%, 270px); left: 11%; top: 50%; transform: translateY(-50%); margin: 0; text-align: center; }
     .phone-shell { position: relative; background: #f7f7f7; border: 5px solid #292725; outline: 1px solid #b9b1aa; padding: 0 3px 4px; border-radius: 36px; box-shadow: 0 14px 32px #30272240; overflow: hidden; }
     .phone-top { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 12px 14px 10px; color: #242323; font-size: 12px; direction: ltr; height: 40px; }
     .phone-island { position: absolute; left: 50%; top: 9px; transform: translateX(-50%); width: 72px; height: 21px; background: #171717; border-radius: 20px; }
@@ -143,7 +139,7 @@
     a:focus-visible, button:focus-visible { outline: 3px solid #2E7D64; outline-offset: 4px; }
     @media (max-width: 1099px) and (min-width: 768px) {
       .hero-copy { width: 56%; margin-right: 11%; padding: 0 18px; }
-      .hero-phone { width: min(30%, 270px); left: 2%; }
+      .hero-phone { width: min(28%, 260px); left: 5%; }
       .hero-scrim { background: linear-gradient(90deg, transparent 24%, #FDFAF7 33%, #FDFAF7 89%, #fdfaf7cc); }
     }
     @media (max-width: 767px) {
@@ -476,7 +472,7 @@
     .hero-img { position: absolute; inset: 0; object-position: center; }
     .hero-scrim { display: block; background: linear-gradient(#fdfaf744, transparent 40%); }
     .hero-visual .hero-line { position: absolute; top: 14%; right: 6%; width: 58%; max-width: 760px; text-align: right; }
-    .hero-phone { width: 270px; left: 6%; }
+    .hero-phone { width: 270px; left: 11%; }
     .hero-copy { width: 100%; max-width: 900px; margin: auto; padding: 28px 24px 36px; text-align: center; }
     .hero-lead { margin: 0; font-size: 32px; font-weight: 400; }
     .hero-lead strong { font-size: 1.4em; font-weight: 500; color: #a55063; }
@@ -485,7 +481,7 @@
     @media (max-width: 767px) {
       .hero-visual { height: 480px; }
       .hero-img { object-position: right center; }
-      .hero-visual .hero-line { top: 64px; right: 16px; width: 44%; font-size: 27px; line-height: 1.3; }
+      .hero-visual .hero-line { top: 58px; right: 16px; width: 48%; font-size: 27px; line-height: 1.2; }
       .hero-wa { white-space: nowrap; }
       .hero-wa .wa-icon { display: inline-block; flex-shrink: 0; margin-left: 4px; }
       .hero-phone { width: 190px; max-width: 49%; left: 12px; top: 54%; }
@@ -501,6 +497,7 @@
     @media (max-width: 1099px) and (min-width: 768px) {
       .hero-visual .hero-line { right: 4%; }
       .hero-visual .hero-wa .wa-icon { margin-left: 4px; }
+      .hero-phone { width: min(28%, 260px); left: 5%; }
     }
   </style>
 </head>
@@ -575,7 +572,9 @@
       <img src="/assets/hero-salon-small-character.png" alt="" aria-hidden="true" class="hero-img" />
       <div class="hero-scrim" aria-hidden="true"></div>
 <h1 class="hero-line">
-          גילי מנהלת לך את <br class="hero-wa-break" /><span class="hero-wa">הוואטסאפ<svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg></span>
+          גילי מנהלת<br />
+          לך את<br />
+          <span class="hero-wa">הוואטסאפ<svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg></span>
         </h1>
       <figure class="hero-phone">
         <div class="phone-shell">
