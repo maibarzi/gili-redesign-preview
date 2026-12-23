@@ -146,11 +146,13 @@
     .phone-island { position: absolute; left: 50%; top: 9px; transform: translateX(-50%); width: 72px; height: 21px; background: #171717; border-radius: 20px; }
     .phone-status { display: flex; gap: 3px; }
     .phone-status svg { width: 14px; height: 14px; }
-    .hero-phone .wa-header { padding: 8px; }
+    .hero-phone .wa-header { padding: 6px 8px; }
     .hero-phone .wa-header-text p { font-size: 12px; }
     .hero-phone .wa-screen { border-radius: 0 0 22px 22px; box-shadow: none; }
-    .hero-phone .wa-body { padding: 14px 10px 18px; gap: 7px; min-height: 340px; }
-    .hero-phone .wa-bubble { font-size: 15px; max-width: 94%; padding: 8px 10px; line-height: 1.45; }
+    .hero-phone .wa-body { padding: 8px 8px 10px; gap: 4px; min-height: 0; }
+    .hero-phone .wa-bubble { font-size: 14px; max-width: 96%; padding: 5px 7px; line-height: 1.32; }
+    .hero-phone .wa-confirm { line-height: 1.3; }
+    .hero-phone .phone-compose { padding: 7px 12px; }
     .message-speaker { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .phone-compose { display: flex; justify-content: space-between; background: #fafafa; padding: 10px 14px; color: #6F655E; font-size: 14px; }
     .phone-home { width: 35%; height: 4px; background: #242323; border-radius: 4px; margin: 8px auto 2px; }
@@ -170,11 +172,16 @@
       .phone-top { padding-inline: 10px; }
       .phone-island { width: 58px; height: 18px; top: 10px; }
       .phone-status svg { width: 12px; height: 12px; }
-      .hero-phone .wa-avatar { width: 26px; height: 26px; }
-      .hero-phone .wa-header { gap: 6px; }
+      .hero-phone .wa-avatar { width: 24px; height: 24px; }
+      .hero-phone .wa-header { gap: 6px; padding: 4px 7px; }
       .hero-phone .wa-header-text h3 { font-size: 13px; }
-      .hero-phone .wa-body { padding: 12px 8px; gap: 4px; min-height: 0; }
-      .hero-phone .wa-bubble { font-size: 14px; padding: 6px 8px; line-height: 1.4; }
+      .hero-phone .wa-body { padding: 4px 6px 5px; gap: 2px; min-height: 0; }
+      .hero-phone .wa-bubble { font-size: 14px; padding: 3px 6px; line-height: 1.24; }
+      .hero-phone .wa-confirm { line-height: 1.22; }
+      .hero-phone .phone-compose { padding: 5px 10px; }
+      .hero-phone .phone-top { height: 32px; padding-top: 7px; padding-bottom: 5px; }
+      .hero-phone .phone-home { margin-top: 3px; margin-bottom: 0; }
+      .hero-phone .phone-shell { padding-bottom: 2px; }
       .phone-compose { padding: 8px 12px; }
       .hero-copy { margin: 0; padding: 26px 20px 30px; width: 100%; }
       .hero-line { font-size: 34px; }
@@ -617,10 +624,10 @@
           <div class="wa-screen">
             <div class="wa-header"><div class="wa-avatar">מ</div><div class="wa-header-text"><h3>סטודיו מיה</h3></div></div>
             <div class="wa-body">
-              <div class="wa-bubble out"><span class="message-speaker">לקוחה</span>היי, אפשר לקבוע תור לחמישי?</div>
-              <div class="wa-bubble in"><span class="message-speaker">גילי</span>בשמחה, נוח לך ב־<bdi>10:00</bdi> או ב־<bdi>12:30</bdi>?</div>
+              <div class="wa-bubble out"><span class="message-speaker">לקוחה</span>היי, אפשר תספורת לשיער קצר לחמישי?</div>
+              <div class="wa-bubble in"><span class="message-speaker">גילי</span>בשמחה רוני, נוח לך ב־<bdi>10:00</bdi> או ב־<bdi>12:30</bdi>?</div>
               <div class="wa-bubble out"><span class="message-speaker">לקוחה</span><bdi>12:30</bdi> מעולה</div>
-              <div class="wa-bubble in"><span class="message-speaker">גילי</span>קבענו 💚 התור כבר ביומן.</div>
+              <div class="wa-bubble in wa-confirm"><span class="message-speaker">גילי</span>מעולה, רוני! ✨ <bdi>12:30</bdi> מתאים, רשמתי לך את התור. 🧡<br />📅 יום חמישי, 24 בדצמבר<br />⏰ <bdi>12:30</bdi><br />✂️ תספורת לשיער קצר<br />📍 סטודיו מיה, דיזנגוף 120, תל אביב<br />מחכות לך! 🌸</div>
             </div>
             <div class="phone-compose" aria-hidden="true">הודעה <span>＋</span></div>
           </div>
