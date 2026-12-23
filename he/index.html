@@ -90,13 +90,13 @@
     .hero-media { position: relative; isolation: isolate; min-height: 640px; display: flex; align-items: center; padding: 48px 0; }
     .hero-visual { position: absolute; inset: 0; z-index: -1; }
     .hero-img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-    .hero-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 20%, #fdfaf7e8 34%, #fdfaf7ed 65%, transparent 80%); }
+    .hero-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, transparent 20%, #FDFAF7 29%, #FDFAF7 77%, #fdfaf733 84%); }
     .hero-copy { width: 49%; margin-right: 23%; padding: 0 24px; min-width: 0; }
     .hero-label { display: inline-block; font-size: 14px; background: #f5dce0; border: 1px solid #E8A0A8; border-radius: 999px; padding: 6px 14px; margin-bottom: 20px; }
     .hero-line { font-size: clamp(32px, 3.4vw, 52px); font-weight: 500; line-height: 1.25; letter-spacing: -.012em; text-wrap: balance; }
     .hero-wa { white-space: nowrap; display: inline-flex; align-items: center; gap: .22em; }
     .hero-wa .wa-icon { width: .82em; height: .82em; color: #25D366; }
-    .hero-lead { font-size: 26px; margin-top: 16px; }
+    .hero-lead { font-size: 34px; font-weight: 500; margin-top: 16px; }
     .hero-card-cta { margin-top: 26px; justify-content: flex-start !important; }
     .hero-primary, .hero-secondary { display: inline-flex; align-items: center; justify-content: center; padding: 14px 18px; border-radius: 12px; font-size: 15px; font-weight: 500; }
     .hero-primary { background: #E8A0A8; }
@@ -127,7 +127,7 @@
     @media (max-width: 1099px) and (min-width: 768px) {
       .hero-copy { width: 56%; margin-right: 11%; padding: 0 18px; }
       .hero-phone { width: min(30%, 270px); left: 2%; }
-      .hero-scrim { background: linear-gradient(90deg, transparent 24%, #fdfaf7ed 35%, #fdfaf7ed 75%, #fdfaf766); }
+      .hero-scrim { background: linear-gradient(90deg, transparent 24%, #FDFAF7 33%, #FDFAF7 89%, #fdfaf7cc); }
     }
     @media (max-width: 767px) {
       .hero-media { display: block; min-height: auto; padding: 0; }
@@ -147,7 +147,7 @@
       .phone-compose { padding: 8px 12px; }
       .hero-copy { margin: 0; padding: 26px 20px 30px; width: 100%; }
       .hero-line { font-size: 34px; }
-      .hero-lead { font-size: 23px; margin-top: 12px; }
+      .hero-lead { font-size: 28px; margin-top: 12px; }
       .hero-card-cta { margin-top: 22px; }
       .hero-card-cta a { width: 100%; }
       .hero-features { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0; margin-top: 22px; }
@@ -513,6 +513,24 @@
 
 <section id="hero" class="bg-canvas">
   <div class="hero-media">
+    <div class="hero-copy">
+        <p class="hero-label">לסלונים וקליניקות</p>
+        <h1 class="hero-line">
+          גילי מנהלת לך את <span class="hero-wa">הוואטסאפ<svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg></span>
+        </h1>
+        <p class="hero-lead">והלקוחות חוזרות</p>
+        <div class="cta-row hero-card-cta">
+          <a href="https://maibarzilay.app.n8n.cloud/webhook/gili-il-demo-chat/chat" class="demo-cta hero-primary" target="_blank" rel="noopener noreferrer" title="הדמו נפתח בדפדפן בלשונית חדשה">נסי לקבוע תור עם גילי</a>
+          <a href="https://wa.me/436604088773?text=%D7%94%D7%99%D7%99%20%D7%92%D7%99%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%90%D7%99%D7%9D%20%D7%90%D7%AA%20%D7%92%D7%99%D7%9C%D7%99%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." class="contact-cta hero-secondary" target="_blank" rel="noopener noreferrer">בואי נתאים את גילי לעסק שלך</a>
+        </div>
+        <ul class="hero-features" aria-label="היכולות של גילי">
+          <li><span class="feature-icon" aria-hidden="true"><i data-lucide="message-circle"></i></span><span>מענה ללקוחות <bdi>24/7</bdi></span></li>
+          <li><span class="feature-icon" aria-hidden="true"><i data-lucide="calendar-days"></i></span><span>קביעה ושינוי תורים ביומן</span></li>
+          <li><span class="feature-icon" aria-hidden="true"><i data-lucide="bell"></i></span><span>תזכורות לפני הטיפול</span></li>
+          <li><span class="feature-icon" aria-hidden="true"><i data-lucide="heart-handshake"></i></span><span>הזמנה אוטומטית לחזור</span></li>
+        </ul>
+        <p class="hero-note">דמו בדפדפן · ללא הרשמה</p>
+      </div>
     <div class="hero-visual">
       <img src="/assets/hero-salon.jpg" alt="" aria-hidden="true" class="hero-img" />
       <div class="hero-scrim" aria-hidden="true"></div>
@@ -534,25 +552,7 @@
         <figcaption class="sr-only">כך יכולה להיראות קביעת תור עם גילי</figcaption>
       </figure>
     </div>
-    <div class="hero-copy">
-        <p class="hero-label">לסלונים וקליניקות</p>
-        <h1 class="hero-line">
-          גילי מנהלת לך את <span class="hero-wa">הוואטסאפ<svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.13-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.53.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.49-.4-.42-.56-.43h-.47c-.16 0-.43.06-.65.31-.22.25-.85.84-.85 2.03 0 1.2.87 2.35.99 2.51.12.16 1.71 2.61 4.15 3.66.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.47-.6 1.68-1.18.2-.58.2-1.08.15-1.18-.06-.11-.22-.17-.47-.29Z"/></svg></span>
-        </h1>
-        <p class="hero-lead">והלקוחות חוזרות</p>
-        <div class="cta-row hero-card-cta">
-          <a href="https://maibarzilay.app.n8n.cloud/webhook/gili-il-demo-chat/chat" class="demo-cta hero-primary" target="_blank" rel="noopener noreferrer" title="הדמו נפתח בדפדפן בלשונית חדשה">נסי לקבוע תור עם גילי</a>
-          <a href="https://wa.me/436604088773?text=%D7%94%D7%99%D7%99%20%D7%92%D7%99%D7%9C%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%AA%D7%90%D7%99%D7%9D%20%D7%90%D7%AA%20%D7%92%D7%99%D7%9C%D7%99%20%D7%9C%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99." class="contact-cta hero-secondary" target="_blank" rel="noopener noreferrer">בואי נתאים את גילי לעסק שלך</a>
-        </div>
-        <ul class="hero-features" aria-label="היכולות של גילי">
-          <li><span class="feature-icon" aria-hidden="true"><i data-lucide="message-circle"></i></span><span>מענה ללקוחות <bdi>24/7</bdi></span></li>
-          <li><span class="feature-icon" aria-hidden="true"><i data-lucide="calendar-days"></i></span><span>קביעה ושינוי תורים ביומן</span></li>
-          <li><span class="feature-icon" aria-hidden="true"><i data-lucide="bell"></i></span><span>תזכורות לפני הטיפול</span></li>
-          <li><span class="feature-icon" aria-hidden="true"><i data-lucide="heart-handshake"></i></span><span>הזמנה אוטומטית לחזור</span></li>
-        </ul>
-        <p class="hero-note">הדמו נפתח בדפדפן · התאמה לעסק בשיחת וואטסאפ</p>
-        <p class="hero-note">תזכורות והזמנות לחזור כלולות במסלול <bdi>Pro</bdi>.</p>
-      </div>
+
   </div>
 </section>
 
@@ -586,7 +586,7 @@
       עולים לאוויר במהירות
     </h2>
     <p class="text-muted text-base md:text-lg leading-relaxed mb-12 max-w-3xl reveal">
-      בלי שיחות מכירה ארוכות ובלי כאב ראש טכני. את שולחת כמה פרטים על העסק, ואנחנו מחברים את גילי ליומן ולוואטסאפ.
+      את שולחת את פרטי העסק, ואנחנו מטפלות בחיבור ליומן ולוואטסאפ.
     </p>
 
     <div class="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
@@ -596,9 +596,9 @@
           <div class="flex-shrink-0 mt-1"><i data-lucide="messages-square" class="w-5 h-5 text-mintDeep"></i></div>
           <div>
             <p class="text-sm font-semibold text-muted mb-2">שלב 1</p>
-            <h3 class="font-semibold text-ink text-base md:text-lg mb-2">שולחים פרטים, בלי שיחת מכירה</h3>
+            <h3 class="font-semibold text-ink text-base md:text-lg mb-2">את שולחת את פרטי העסק</h3>
             <p class="text-muted text-sm md:text-base leading-relaxed">
-              שירותים, מחירים, שעות פעילות ומתי להזמין לקוחה לחזור. עונים מתי שנוח, בוואטסאפ או במייל.
+              שירותים, מחירים, שעות פעילות ומתי להזמין לקוחה לחזור. את עונה מתי שנוח לך, בוואטסאפ או במייל.
             </p>
           </div>
         </div>
@@ -743,7 +743,7 @@
         מה המשמעות של עוד כמה תורים בחודש?
       </h2>
       <p class="text-muted text-base md:text-lg leading-relaxed max-w-2xl">
-        בחרי מספר תורים נוספים בחודש ומחיר טיפול ממוצע בשקלים, ובדקי מה תהיה ההכנסה הנוספת לפני הוצאות בתרחיש שבחרת.
+        בחרי מספר תורים נוספים בחודש בזכות גילי, מעבר לתורים שהיו נקבעים ממילא, ומחיר טיפול ממוצע בשקלים, ובדקי מה תהיה ההכנסה הנוספת לפני הוצאות בתרחיש שבחרת.
       </p>
     </div>
 
@@ -773,7 +773,7 @@
       </div>
 
       <p class="text-sm text-muted mt-7 leading-relaxed">
-        זהו תרחיש היפותטי שאת בוחרת, לא תחזית ולא הבטחה לתוצאה. החישוב מתייחס רק לתורים נוספים בזכות גילי, מעבר לתורים שהיו נקבעים ממילא. זו הכנסה לפני הוצאות, ולא רווח.
+        להמחשה בלבד, לפי מספר התורים הנוספים שבחרת. הסכום הוא הכנסה לפני הוצאות, ולא תחזית לתוצאות.
       </p>
 
     </div>
@@ -813,7 +813,7 @@
       הצוות מאחורי גילי יושב בישראל, ומכיר את הקצב של סלונים, סטודיואים וקליניקות כאן.
     </p>
     <p class="mt-6 text-sm text-muted">
-      <span class="font-semibold text-ink">ליווי אישי</span> · בלי שיחות מכירה ארוכות
+      <span class="font-semibold text-ink">ליווי אישי</span> · גם אחרי החיבור
     </p>
   </div>
 </section>
@@ -914,7 +914,7 @@
           <i data-lucide="plus" class="faq-icon w-5 h-5 text-mintDeep flex-shrink-0"></i>
         </button>
         <div class="faq-answer">
-          <p class="text-muted text-sm leading-relaxed pb-6">לא. אנחנו מחברים את גילי יחד איתך. לא צריך ללמוד מערכת מסובכת ולא צריך שיחת מכירה ארוכה.</p>
+          <p class="text-muted text-sm leading-relaxed pb-6">לא. אנחנו מחברות את גילי יחד איתך ומלוות אותך לאורך הדרך.</p>
         </div>
       </div>
 
@@ -924,7 +924,7 @@
           <i data-lucide="plus" class="faq-icon w-5 h-5 text-mintDeep flex-shrink-0"></i>
         </button>
         <div class="faq-answer">
-          <p class="text-muted text-sm leading-relaxed pb-6">עולים לאוויר במהירות, בלי שיחות מכירה ארוכות ובלי כאב ראש טכני. אחרי ששולחים שירותים, מחירים ושעות, גילי בדרך כלל מוכנה תוך כמה ימים.</p>
+          <p class="text-muted text-sm leading-relaxed pb-6">אחרי שאת שולחת את השירותים, המחירים ושעות הפעילות, אנחנו מטפלות בחיבור. גילי בדרך כלל מוכנה תוך כמה ימים.</p>
         </div>
       </div>
 
@@ -944,7 +944,7 @@
           <i data-lucide="plus" class="faq-icon w-5 h-5 text-mintDeep flex-shrink-0"></i>
         </button>
         <div class="faq-answer">
-          <p class="text-muted text-sm leading-relaxed pb-6">אין עמלות נסתרות ואין התחייבות ארוכה. מסלול התורים הוא <span dir="ltr">₪120</span> לחודש, והמסלול המלא הוא <span dir="ltr">₪250</span> לחודש. אפשר לבטל מדי חודש.</p>
+          <p class="text-muted text-sm leading-relaxed pb-6">אין עמלות נסתרות ואין התחייבות ארוכה. מסלול <bdi>Starter</bdi> הוא <span dir="ltr">₪120</span> לחודש, ומסלול <bdi>Pro</bdi> הוא <span dir="ltr">₪250</span> לחודש. אפשר לבטל מדי חודש.</p>
         </div>
       </div>
 
@@ -964,7 +964,7 @@
           <i data-lucide="plus" class="faq-icon w-5 h-5 text-mintDeep flex-shrink-0"></i>
         </button>
         <div class="faq-answer">
-          <p class="text-muted text-sm leading-relaxed pb-6">כן, במסלול המלא, ורק ללקוחות שכבר בקשר עם העסק ובהתאם לכללי הדיוור המותרים.</p>
+          <p class="text-muted text-sm leading-relaxed pb-6">כן, במסלול <bdi>Pro</bdi>, ורק ללקוחות שכבר בקשר עם העסק ובהתאם לכללי הדיוור המותרים.</p>
         </div>
       </div>
 
