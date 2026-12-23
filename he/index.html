@@ -427,9 +427,17 @@
     #nav-cta .wa-icon,
     #nav-cta-mobile .wa-icon { color: #0F6E3A; }
     .wa-mention {
-      display: inline-flex; align-items: center; gap: 0.28em;
+      display: inline;
       white-space: nowrap;
+      vertical-align: baseline;
     }
+    .wa-mention .wa-icon {
+      width: 1.05em; height: 1.05em;
+      display: inline-block;
+      vertical-align: -0.14em;
+      margin-inline-end: 0.28em;
+    }
+    .wa-mention .wa-green { vertical-align: baseline; }
     #nav nav a { font-size: 15px; font-weight: 500; }
     a.demo-cta.whatsapp-cta,
     a.contact-cta.whatsapp-cta {
